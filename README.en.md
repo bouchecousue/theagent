@@ -12,7 +12,7 @@ At BoucheCousue, we believe **everyone should be able to understand why their co
 
 1. **Before a problem occurs**, open TheAgent in Applications and finish setup. Leave it running in the menu bar. Your Mac checks its connection about every 30 seconds.
 2. **When the call freezes**, click the menu bar icon and choose **My Internet Is Acting Up**. TheAgent groups the available readings from the previous five minutes and keeps recording for about two more minutes.
-3. **Once you’re back online**, open **Incidents**. Look at the readings around the time the call froze. The final assessment may already show a normal connection. Click **Share…** to send just that incident to support.
+3. **Once you’re back online**, open **Incidents**. Look at the readings around the time the call froze. The final assessment may already show a normal connection. Click **Share…** to review the summary, copy it into a message or save it as a text file. The summary omits the Wi-Fi network name and IP and MAC addresses. TheAgent sends nothing automatically.
 
 In the video, the Wi-Fi signal is weak and even the router is slow to respond. Move closer to the access point, then compare response times in **Timeline**. If you forgot to click, check there anyway. You may still find readings from the time of the call.
 
@@ -54,6 +54,8 @@ xcodebuild -project TheAgent.xcodeproj -scheme TheAgent -destination 'platform=m
 ```
 
 Ethernet discovery requires [appropriate code signing](docs/DEPLOYMENT.md). See the [architecture notes](docs/PRODUCT_V1.md) for details. When [reporting an issue](https://github.com/bouchecousue/theagent/issues), include your macOS and TheAgent versions, the steps you took and what happened. Keep network exports and identifying screenshots out of public discussions.
+
+Maintainers can use [publish.py](script/publish.py) to test, sign, notarize and publish both packages. See the [release guide in French](docs/DEPLOYMENT.md).
 
 ## Licence
 

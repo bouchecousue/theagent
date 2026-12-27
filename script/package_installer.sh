@@ -4,8 +4,13 @@ set -euo pipefail
 
 project_dir="${0:A:h:h}"
 artwork="$project_dir/Support/Installer"
+sign_only=0
+if [[ "${1:-}" == --sign-only ]]; then
+    sign_only=1
+    shift
+fi
 if (( $# != 1 )) || [[ ! -f "$1" ]]; then
-    print -u2 "Usage: $0 /chemin/vers/TheAgent-VERSION.pkg"
+    print -u2 "Usage: $0 [--sign-only] /chemin/vers/TheAgent-VERSION.pkg"
     exit 2
 fi
 input="${1:A}"
@@ -14,7 +19,7 @@ if [[ -n "${NOTARY_PROFILE:-}" ]]; then
     auth=(--keychain-profile "$NOTARY_PROFILE")
 elif [[ -n "${NOTARY_KEY:-}" && -n "${NOTARY_KEY_ID:-}" && -n "${NOTARY_ISSUER:-}" ]]; then
     auth=(--key "$NOTARY_KEY" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
-else
+elif (( ! sign_only )); then
     print -u2 "Définir NOTARY_PROFILE ou les trois variables de clé API de package_jamf.sh."
     exit 2
 fi
@@ -58,6 +63,11 @@ productbuild --distribution "$stage/Distribution.xml" --resources "$stage/Resour
 
 pkgutil --check-signature "$product"
 /usr/sbin/installer -showChoicesXML -pkg "$product" -target / > /dev/null
+if (( sign_only )); then
+    ln "$product" "$output"
+    print "Installateur signé. Notarisation et agrafage à effectuer avant distribution."
+    exit 0
+fi
 xcrun notarytool submit "$product" "${auth[@]}" --wait
 xcrun stapler staple "$product"
 xcrun stapler validate "$product"

@@ -12,7 +12,7 @@ Chez BoucheCousue, on pense que **tout le monde devrait pouvoir comprendre pourq
 
 1. **Avant la coupure**, ouvrez TheAgent dans Applications et terminez l’accueil. Laissez l’icône dans la barre des menus. Le Mac vérifie sa connexion environ toutes les 30 secondes.
 2. **Quand ça bloque**, cliquez sur l’icône puis sur **Mon Internet va mal**. TheAgent regroupe les mesures disponibles des cinq minutes précédentes et poursuit la capture pendant environ deux minutes.
-3. **Une fois la connexion revenue**, ouvrez **Incidents**. Regardez les mesures à l’heure de la coupure. La conclusion en fin de capture peut déjà être revenue à la normale. Pour transmettre ce seul incident au support, cliquez sur **Partager…**.
+3. **Une fois la connexion revenue**, ouvrez **Incidents**. Regardez les mesures à l’heure de la coupure. La connexion peut déjà être revenue à la normale en fin de capture. Cliquez sur **Partager…** pour relire le résumé, le copier dans un message ou l’enregistrer en fichier texte. Le résumé omet le nom du Wi-Fi et les adresses IP et MAC. TheAgent n’envoie rien automatiquement.
 
 Dans la vidéo, le signal Wi-Fi est faible et même le routeur répond lentement. Rapprochez-vous de la borne, puis comparez les temps de réponse dans **Chronologie**. Si vous avez oublié de cliquer, regardez aussi cette vue. Des mesures peuvent y être disponibles.
 
@@ -54,6 +54,8 @@ xcodebuild -project TheAgent.xcodeproj -scheme TheAgent -destination 'platform=m
 ```
 
 La découverte Ethernet requiert une [signature adaptée](docs/DEPLOYMENT.md). Consultez aussi [l’architecture](docs/PRODUCT_V1.md). Pour [signaler un problème](https://github.com/bouchecousue/theagent/issues), indiquez les versions de macOS et de TheAgent, les étapes et le résultat observé. Gardez les exports réseau et les captures identifiantes hors des discussions publiques.
+
+Pour les responsables du projet, le [guide de publication](docs/DEPLOYMENT.md) explique comment tester, signer, notariser et publier les deux paquets avec [publish.py](script/publish.py).
 
 ## Licence
 

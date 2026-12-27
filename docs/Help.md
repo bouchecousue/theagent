@@ -56,19 +56,19 @@ A short interruption can fall between readings. The video call service may also 
 
 ## Review and share
 
-When asking for help, share just the relevant incident. You choose who receives it.
+You can review, copy or save an incident summary. TheAgent does not send anything automatically.
 
 ### Find a slowdown
 
 In Timeline, find the network and time of the issue. Compare the readings before and after it. You may still find useful readings even if you forgot to flag the issue.
 
-### Prepare an incident
+### Share a summary with support
 
-Open Incidents and choose a report. Wait for the capture to end or stop it, then click “Share…”. You can save the JSON file to review its contents.
+Open Incidents and select a report. Wait for the capture to end or stop it, then click “Share…”. Review the text and click “Copy Summary” to paste it into your message, or “Save…” to create a text file (.txt).
 
-### Before sending the file
+### If support asks for detailed readings
 
-The file may include IP and MAC addresses, the Wi-Fi network name and equipment identifiers. Send it privately to your support team. Choosing Export… in Data & Privacy includes your entire history.
+“Export JSON…” saves only the selected incident and its readings. The file may include IP and MAC addresses, the Wi-Fi network name and device identifiers. Use a private channel. “Export…” in Data & Privacy includes your entire history.
 
 ## Privacy and access
 

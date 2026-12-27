@@ -182,19 +182,11 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func prepareIncidentShare(incidentID: UUID) async -> URL? {
-        do {
-            let data = try await store.exportData(incidentID: incidentID)
-            let directory = FileManager.default.temporaryDirectory
-                .appending(path: "TheAgent-Shares", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let url = directory.appending(path: "TheAgent-Incident-\(incidentID.uuidString.prefix(8)).json")
-            try data.write(to: url, options: .atomic)
-            return url
-        } catch {
-            lastError = L10n.text("Le partage de cet incident n’a pas pu être préparé.")
-            return nil
+    func incidentJSON(incidentID: UUID) async throws -> Data {
+        guard archive.incidents.contains(where: { $0.id == incidentID && !$0.isActive }) else {
+            throw CocoaError(.fileNoSuchFile)
         }
+        return try await store.exportData(incidentID: incidentID)
     }
 
     func exportArchive() async {

@@ -1,6 +1,30 @@
 # TheAgent pour macOS
 
-## Notariser une version
+## Préparer et publier une version
+
+Depuis le Mac de signature, utiliser [script/publish.py](script/publish.py).
+Partir d’une branche `main` propre, déjà poussée. Laisser le script choisir
+le prochain numéro de build et mettre à jour le projet. Remplacer `1.0.10`
+par le numéro demandé, sans préfixe `v`.
+
+```zsh
+./script/publish.py 1.0.10 --check
+./script/publish.py 1.0.10 --publish
+./script/publish.py 1.0.10 --verify
+```
+
+Sans option, seul le contrôle préalable est exécuté. `--prepare` soumet les
+deux paquets à Apple sans publier sur GitHub. Réserver `--publish` aux versions
+dont la publication est demandée. Ce mode inclut les tests, la préparation,
+le commit de version, le tag, la release, la relecture des téléchargements
+et la mise à jour des deux guides Jamf Pro du wiki.
+
+Conserver `.build/publish/` en cas d’interruption et relancer la même commande.
+Garder les journaux, les références Apple, la clé et sa configuration hors du
+dépôt. Voir [le guide de publication](docs/DEPLOYMENT.md) pour les prérequis,
+les notes de version et la reprise.
+
+## Procédure manuelle de notarisation
 
 Pour la 1.0.8, Apple a accepté deux soumissions avec une **clé d’équipe
 App Store Connect**. Soumettre d’abord le composant Jamf, puis l’installateur

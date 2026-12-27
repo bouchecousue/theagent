@@ -1,6 +1,36 @@
 # Déploiement de TheAgent
 
-## Signature et notarisation
+## Publier une version sur GitHub
+
+Depuis le Mac de signature, poussez les changements validés sur `main` et gardez le dossier de travail propre. Le script [publish.py](../script/publish.py) prépare la version dans une copie temporaire. Il incrémente le numéro de build. Laissez les numéros de version du projet inchangés avant de le lancer.
+
+Le Mac doit disposer de Xcode avec Swift 6, XcodeGen, Python 3.9 ou plus récent, ripgrep, Git et [GitHub CLI](https://cli.github.com/). Vérifiez que `gh` et Git ont accès au dépôt et à son wiki. Les certificats Developer ID Application et Installer de l’équipe doivent être utilisables dans le trousseau. Si plusieurs certificats correspondent, définissez `SIGNING_IDENTITY` et `INSTALLER_IDENTITY` dans la session locale.
+
+Pour la notarisation, le script utilise en priorité les trois variables `NOTARY_KEY`, `NOTARY_KEY_ID` et `NOTARY_ISSUER`. À défaut, il lit `~/.config/theagent/notary.plist` (ou `$XDG_CONFIG_HOME/theagent/notary.plist`), puis utilise `NOTARY_PROFILE` si ce fichier est absent. Le fichier privé, de mode `0600`, contient les trois chaînes `keyPath` (chemin absolu du fichier `.p8`), `keyID` et `issuerID`. Conservez la clé et ce fichier en dehors du dépôt. [La procédure manuelle](../AGENTS.md) détaille les contrôles d’accès.
+
+Remplacez `1.0.10` par la prochaine version.
+
+```sh
+./script/publish.py 1.0.10 --check
+./script/publish.py 1.0.10 --publish
+```
+
+Sans option, le script se limite à `--check`. Il contrôle les prérequis et les accès sans soumission à Apple ni publication. Pour ajouter des notes publiques, passez `--notes .build/notes.md` avec un texte Markdown relu en français et en anglais. Le script ajoute automatiquement les liens de téléchargement, les vidéos et les guides. L’option `--build` accepte un numéro supérieur au précédent.
+
+1. `--publish` exécute les tests de NetworkCheckKit puis ceux de TheAgent en français et en anglais. Il compile l’application et le service pour Intel et Apple Silicon.
+2. Il signe le composant Jamf, attend l’acceptation d’Apple et y agrafe le ticket. Il utilise ce même composant pour créer, signer et notariser l’installateur graphique. Il contrôle les signatures, les tickets, Gatekeeper, les droits, les traductions et le contenu des deux paquets.
+3. Il met à jour le projet, les deux README et les guides avec les liens et l’empreinte du paquet Jamf. Il pousse le commit et le tag ensemble, sans forcer. Il vérifie les quatre fichiers du brouillon GitHub avant de publier les deux paquets, `SHA256SUMS` et `LICENSE`.
+4. Il télécharge à nouveau les fichiers depuis les liens publics, contrôle les paquets et synchronise les deux pages du wiki. Il ne lance aucune installation ni politique Jamf.
+
+Pour contrôler les paquets avant publication, exécutez d’abord `--prepare`. Cette étape inclut les soumissions à Apple. Les fichiers se trouvent dans `.build/publish/v1.0.10/dist/`. Relancez avec `--publish` pour les publier. Pour revérifier une version publique dont le tag est présent localement, utilisez `./script/publish.py 1.0.10 --verify`.
+
+### Reprendre après une interruption
+
+Conservez le dossier privé `.build/publish/` et relancez la même commande depuis le même Mac. Le script réutilise les soumissions connues et contrôle les fichiers déjà déposés. Si Apple a pu recevoir un envoi sans renvoyer son identifiant, vérifiez l’historique de notarisation avant de poursuivre. En cas de divergence du wiki, des sources, d’un tag ou d’une empreinte, examinez les différences et préservez les fichiers publiés. Les journaux locaux peuvent contenir des chemins et des identités de signature.
+
+Pour tester le script sans accès réseau ni signature, utilisez `python3 -m unittest discover -s script/tests`.
+
+## Signature et notarisation manuelles
 
 Définir `SIGNING_IDENTITY` avec le nom du certificat Developer ID Application présent dans le trousseau avant de lancer `script/release.sh`. Le profil MDM et les contrôles de signature du service local dépendent de l’identifiant d’équipe du projet.
 

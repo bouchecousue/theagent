@@ -66,10 +66,16 @@ actor LocalHistoryStore {
         }
     }
 
+    private static let exportProduct: String = {
+        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              !version.isEmpty else { return "TheAgent" }
+        return "TheAgent \(version)"
+    }()
+
     func exportData() throws -> Data {
         let bundle = DiagnosticExport(
             generatedAt: Date(),
-            product: "TheAgent Local 0.2",
+            product: Self.exportProduct,
             privacy: L10n.text("Historique conservé uniquement sur ce Mac. Export créé explicitement par l’utilisateur."),
             probeEndpoints: ProbeCoordinator.publicEndpoints.map(\.absoluteString)
                 + ProbeCoordinator.publicDNSDestinations,
@@ -95,7 +101,7 @@ actor LocalHistoryStore {
             .sorted { $0.capturedAt < $1.capturedAt }
         let bundle = IncidentDiagnosticExport(
             generatedAt: Date(),
-            product: "TheAgent Local 0.2",
+            product: Self.exportProduct,
             incident: incident,
             measurements: measurements
         )

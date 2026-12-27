@@ -1,6 +1,14 @@
 #!/bin/zsh
 set -euo pipefail
 
+# The release orchestrator records the Apple submission ID before waiting.
+sign_only=0
+if [[ "${1:-}" == --sign-only ]]; then
+    sign_only=1
+    shift
+fi
+(( $# == 0 )) || { print -u2 "Usage: $0 [--sign-only]"; exit 2; }
+
 script_dir="${0:A:h}"
 project_dir="${script_dir:h}"
 
@@ -28,7 +36,7 @@ elif [[ -n "${notary_key}" && -n "${notary_key_id}" && -n "${notary_issuer}" ]];
     notary_auth=(--key "${notary_key}" --key-id "${notary_key_id}" --issuer "${notary_issuer}")
 fi
 
-if (( ${#notary_auth[@]} == 0 )); then
+if (( ! sign_only && ${#notary_auth[@]} == 0 )); then
     echo "Une authentification notarytool est requise pour produire un paquet de production." >&2
     echo "Définir NOTARY_PROFILE ou NOTARY_KEY, NOTARY_KEY_ID et NOTARY_ISSUER." >&2
     exit 2
@@ -92,6 +100,10 @@ pkgbuild \
     "${package_path}"
 
 pkgutil --check-signature "${package_path}"
+if (( sign_only )); then
+    print "Composant signé. Notarisation et agrafage à effectuer avant distribution."
+    exit 0
+fi
 xcrun notarytool submit "${package_path}" \
     "${notary_auth[@]}" \
     --wait

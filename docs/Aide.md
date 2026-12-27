@@ -56,19 +56,19 @@ Une coupure brève peut survenir entre deux mesures. Le service de visio peut au
 
 ## Retrouver et partager
 
-Pour demander de l’aide, partagez uniquement l’incident concerné. Vous choisissez le destinataire.
+Vous pouvez relire le résumé d’un incident, le copier ou l’enregistrer. TheAgent n’envoie rien automatiquement.
 
 ### Retrouver un ralentissement
 
 Dans « Chronologie », repérez le réseau et l’heure du problème. Comparez les mesures avant et après. Même si vous avez oublié de signaler la coupure, des relevés peuvent être disponibles.
 
-### Préparer un incident
+### Transmettre un résumé au support
 
-Dans « Incidents », choisissez le signalement. Attendez la fin de la capture ou terminez-la, puis cliquez sur « Partager… ». Vous pouvez enregistrer le fichier JSON pour en vérifier le contenu.
+Dans « Incidents », sélectionnez le signalement. Attendez la fin de la capture ou terminez-la, puis cliquez sur « Partager… ». Relisez le texte et choisissez « Copier le résumé » pour le coller dans votre message, ou « Enregistrer… » pour créer un fichier texte (.txt).
 
-### Avant de transmettre le fichier
+### Si le support demande les mesures détaillées
 
-Le fichier peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Utilisez un canal privé avec votre support. « Exporter… » dans « Données et confidentialité » inclut tout l’historique.
+« Exporter le JSON… » enregistre uniquement cet incident et ses mesures. Le fichier peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Utilisez un canal privé. « Exporter… » dans « Données et confidentialité » inclut tout l’historique.
 
 ## Données et accès
 

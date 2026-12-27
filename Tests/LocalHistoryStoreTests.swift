@@ -28,7 +28,9 @@ final class LocalHistoryStoreTests: XCTestCase {
         let data = try await store.exportData()
         let text = String(decoding: data, as: UTF8.self)
 
-        XCTAssertTrue(text.contains("TheAgent Local 0.2"))
+        let version = try XCTUnwrap(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)
+        let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        XCTAssertEqual(payload?["product"] as? String, "TheAgent \(version)")
         XCTAssertTrue(text.contains("LLDP") && text.contains("CDP"))
         XCTAssertTrue(text.contains("1.1.1.1"))
     }
@@ -56,7 +58,8 @@ final class LocalHistoryStoreTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = LocalHistoryStore(directory: directory)
         let now = Date()
-        _ = try await store.append(makeSnapshot(date: now.addingTimeInterval(-600)))
+        let excluded = makeSnapshot(date: now.addingTimeInterval(-600))
+        _ = try await store.append(excluded)
         let started = try await store.beginIncident(now: now, preWindow: 60)
         let incidentID = try XCTUnwrap(started.incidents.first?.id)
         let included = makeSnapshot(date: now)
@@ -65,7 +68,11 @@ final class LocalHistoryStoreTests: XCTestCase {
         let data = try await store.exportData(incidentID: incidentID)
         let text = String(decoding: data, as: UTF8.self)
 
+        let version = try XCTUnwrap(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)
+        let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        XCTAssertEqual(payload?["product"] as? String, "TheAgent \(version)")
         XCTAssertTrue(text.contains(included.id.uuidString))
+        XCTAssertFalse(text.contains(excluded.id.uuidString))
         XCTAssertFalse(text.contains("probeEndpoints"))
     }
 
