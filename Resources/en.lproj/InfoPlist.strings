@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "TheAgent uses location permission only to read information about the active Wi-Fi network. Your location is never stored.";
+"NSLocationUsageDescription" = "TheAgent uses location permission only to read information about the active Wi-Fi network. Your location is never stored.";
+"NSLocalNetworkUsageDescription" = "TheAgent uses the local network to test the gateway and identify nearby network equipment. No data is sent automatically.";
+"NSHumanReadableCopyright" = "© 2026 BoucheCousue";
