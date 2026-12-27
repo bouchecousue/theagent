@@ -14,7 +14,7 @@ clé reste une variable d’environnement locale ; son contenu ne doit jamais
 être copié dans le projet.
 
 Le paquet de distribution Jamf est signé avec le certificat Developer ID Installer
-de l’équipe, puis notarisié et agrafé. Il installe TheAgent dans `/Applications`.
+de l’équipe, puis notarisé et agrafé. Il installe TheAgent dans `/Applications`.
 Le helper est volontairement embarqué dans l’application :
 
 ```text
@@ -45,6 +45,30 @@ de l’application et du helper, crée un `.pkg` installé dans `/Applications`,
 le soumet à `notarytool`, agrafe le ticket et vérifie la signature finale. Il
 s’arrête volontairement si le certificat Installer ou l’authentification
 `notarytool` manque.
+
+## Installateur graphique pour GitHub
+
+Après la création du paquet Jamf, définir `RELEASE_STAMP` avec le nom
+du dossier qui le contient et passer son chemin au script suivant.
+
+```bash
+INSTALLER_IDENTITY='Developer ID Installer: NOM (KG594VW54K)' \
+NOTARY_PROFILE=theagent-notary \
+./script/package_installer.sh ".build/releases/${RELEASE_STAMP}/TheAgent-1.0.6.pkg"
+```
+
+Le script produit `TheAgent-1.0.6-Installer.pkg` à côté du composant d’origine.
+Il utilise son numéro de version, réutilise l’icône du projet et ajoute deux
+écrans en français et en anglais, avec un fond clair et un fond sombre.
+Il conserve le composant, son identifiant et son script de fin d’installation.
+La signature et la notarisation du paquet graphique sont distinctes de celles
+du composant. Le script accepte les mêmes variables de clé API que
+`package_jamf.sh`.
+
+Pour la release, publier le paquet **graphique** sous le nom
+`TheAgent-1.0.6.pkg` dans les fichiers joints. Utiliser le SHA-256 du paquet
+graphique après agrafage du ticket Apple. Conserver le composant d’origine
+dans le répertoire de compilation pour Jamf.
 
 ## Vérifier l’identification Wi-Fi
 
