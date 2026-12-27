@@ -2,7 +2,7 @@ import Foundation
 
 enum L10n {
     static func text(_ key: String) -> String {
-        NSLocalizedString(key, tableName: nil, bundle: .main, value: key, comment: "")
+        DiagnosticStrings.current.text(key)
     }
 
     static func format(_ key: String, _ arguments: CVarArg...) -> String {
@@ -14,6 +14,31 @@ enum L10n {
     }
 
     static func diagnostic(_ value: String) -> String {
+        DiagnosticStrings.current.diagnostic(value)
+    }
+}
+
+/// Stored diagnostics use the original French messages as lookup keys.
+/// The UI follows the app language. Support exports use the English catalog.
+struct DiagnosticStrings {
+    let bundle: Bundle
+    let locale: Locale
+
+    static let current = DiagnosticStrings(bundle: .main, locale: .autoupdatingCurrent)
+
+    func text(_ key: String) -> String {
+        bundle.localizedString(forKey: key, value: key, table: nil)
+    }
+
+    func format(_ key: String, _ arguments: CVarArg...) -> String {
+        String(format: text(key), locale: locale, arguments: arguments)
+    }
+
+    func diagnostic(_ value: String) -> String {
+        // The original single-packet probe included the gateway in the message.
+        if value.hasPrefix("ICMP vers ") {
+            return format("ICMP vers %@", String(value.dropFirst("ICMP vers ".count)))
+        }
         if let number = integer(in: value, prefix: "Médiane récente : ", suffix: " ms") {
             return format("Médiane récente : %d ms", number)
         }
@@ -35,12 +60,12 @@ enum L10n {
         return text(value)
     }
 
-    private static func integer(in value: String, prefix: String, suffix: String) -> Int? {
+    private func integer(in value: String, prefix: String, suffix: String) -> Int? {
         guard value.hasPrefix(prefix), value.hasSuffix(suffix) else { return nil }
         return Int(value.dropFirst(prefix.count).dropLast(suffix.count))
     }
 
-    private static func enclosed(in value: String, prefix: String, suffix: String) -> String? {
+    private func enclosed(in value: String, prefix: String, suffix: String) -> String? {
         guard value.hasPrefix(prefix), value.hasSuffix(suffix) else { return nil }
         return String(value.dropFirst(prefix.count).dropLast(suffix.count))
     }

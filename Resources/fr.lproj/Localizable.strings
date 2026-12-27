@@ -72,7 +72,7 @@
 "Partager l’incident" = "Partager l’incident";
 "Relisez le résumé avant de le transmettre. Aucun envoi automatique." = "Relisez le résumé avant de le transmettre. Aucun envoi automatique.";
 "Données détaillées de cet incident" = "Données détaillées de cet incident";
-"Le JSON peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Réservez-le à un destinataire de confiance." = "Le JSON peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Réservez-le à un destinataire de confiance.";
+"Le JSON peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Réservez-le à un destinataire de confiance." = "Le JSON est toujours en anglais. Il peut contenir le nom du Wi-Fi, des adresses IP et MAC ou des identifiants d’appareils. Réservez-le à un destinataire de confiance.";
 "Exporter le JSON…" = "Exporter le JSON…";
 "Fermer" = "Fermer";
 "Enregistrer…" = "Enregistrer…";
@@ -310,3 +310,15 @@
 "Une absence d’anomalie ne prouve pas la santé de tous les équipements ou services." = "Une absence d’anomalie ne prouve pas la santé de tous les équipements ou services.";
 "serious" = "Élevée";
 "critical" = "Critique";
+
+/* Stored probe details and legacy measurements. */
+"ICMP vers %@" = "ICMP vers %@";
+"2,4 GHz" = "2,4 GHz";
+"Diagnostic annulé" = "Diagnostic annulé";
+"Sonde IPv6 indisponible" = "Sonde IPv6 indisponible";
+"Cible IPv4 accessible" = "Cible IPv4 accessible";
+"La cible IPv4 a répondu sans mesure de latence exploitable" = "La cible IPv4 a répondu sans mesure de latence exploitable";
+"IPv4 indisponible sur ce réseau" = "IPv4 indisponible sur ce réseau";
+"Cible IPv6 accessible" = "Cible IPv6 accessible";
+"La cible IPv6 a répondu sans mesure de latence exploitable" = "La cible IPv6 a répondu sans mesure de latence exploitable";
+"IPv6 indisponible sur ce réseau" = "IPv6 indisponible sur ce réseau";

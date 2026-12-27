@@ -26,7 +26,9 @@ TheAgent vérifie la liaison Wi-Fi ou Ethernet, le routeur, la résolution des n
 
 ## Ce qui reste sur le Mac
 
-L’historique est conservé localement jusqu’à 90 jours. Après 48 heures, TheAgent garde un relevé par tranche de 15 minutes en dehors des incidents. **Données et confidentialité** permet de le supprimer. Un export peut contenir des noms de réseaux, des adresses IP et MAC ou des identifiants d’équipements. Relisez le fichier JSON avant de l’envoyer par un canal privé.
+L’historique est conservé localement jusqu’à 90 jours. Après 48 heures, TheAgent garde un relevé par tranche de 15 minutes en dehors des incidents. **Données et confidentialité** permet de le supprimer.
+
+Le **résumé texte (.txt)** suit la langue de l’application, en français ou en anglais. Les **exports JSON** d’un incident ou de tout l’historique sont toujours en anglais, même pour les anciens incidents. Les noms des réseaux et des appareils ainsi que les données brutes restent inchangés. Le fichier JSON peut contenir des adresses IP et MAC ou des identifiants d’équipements. Relisez-le avant de l’envoyer par un canal privé.
 
 L’accès au réseau local sert notamment à tester le routeur. macOS demande l’autorisation de localisation pour révéler le nom du Wi-Fi et l’adresse de la borne. TheAgent n’enregistre pas votre position.
 

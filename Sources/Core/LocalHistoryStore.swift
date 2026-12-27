@@ -73,19 +73,22 @@ actor LocalHistoryStore {
     }()
 
     func exportData() throws -> Data {
+        let english = try EnglishJSONExport()
+        let source = try load()
         let bundle = DiagnosticExport(
             generatedAt: Date(),
             product: Self.exportProduct,
-            privacy: L10n.text("Historique conservé uniquement sur ce Mac. Export créé explicitement par l’utilisateur."),
+            privacy: english.strings.text("Historique conservé uniquement sur ce Mac. Export créé explicitement par l’utilisateur."),
             probeEndpoints: ProbeCoordinator.publicEndpoints.map(\.absoluteString)
                 + ProbeCoordinator.publicDNSDestinations,
             coverageLimits: [
-                L10n.text("Les résultats couvrent uniquement les tests exécutés depuis ce Mac."),
-                L10n.text("IPv4 et IPv6 sont testées indépendamment ; l’absence d’IPv6 ne dégrade pas à elle seule le diagnostic principal."),
-                L10n.text("LLDP/CDP est limité à une écoute passive bornée sur l’interface Ethernet utilisée."),
-                L10n.text("Une absence d’anomalie ne prouve pas la santé de tous les équipements ou services.")
-            ],
-            archive: try load()
+                "Les résultats couvrent uniquement les tests exécutés depuis ce Mac.",
+                "IPv4 et IPv6 sont testées indépendamment ; l’absence d’IPv6 ne dégrade pas à elle seule le diagnostic principal.",
+                "LLDP/CDP est limité à une écoute passive bornée sur l’interface Ethernet utilisée.",
+                "Une absence d’anomalie ne prouve pas la santé de tous les équipements ou services."
+            ].map(english.strings.text),
+            archive: LocalArchive(snapshots: source.snapshots.map(english.snapshot),
+                                  incidents: source.incidents.map(english.incident))
         )
         return try JSONEncoder.theAgent.encode(bundle)
     }
@@ -99,11 +102,12 @@ actor LocalHistoryStore {
         let measurements = current.snapshots
             .filter { identifiers.contains($0.id) }
             .sorted { $0.capturedAt < $1.capturedAt }
+        let english = try EnglishJSONExport()
         let bundle = IncidentDiagnosticExport(
             generatedAt: Date(),
             product: Self.exportProduct,
-            incident: incident,
-            measurements: measurements
+            incident: english.incident(incident),
+            measurements: measurements.map(english.snapshot)
         )
         return try JSONEncoder.theAgent.encode(bundle)
     }

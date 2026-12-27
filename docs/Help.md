@@ -56,7 +56,7 @@ A short interruption can fall between readings. The video call service may also 
 
 ## Review and share
 
-You can review, copy or save an incident summary. TheAgent does not send anything automatically.
+The interface and the text summary (.txt) use the language you choose in macOS. JSON exports are always in English, even for older incidents. TheAgent does not send anything automatically.
 
 ### Find a slowdown
 
@@ -68,7 +68,7 @@ Open Incidents and select a report. Wait for the capture to end or stop it, then
 
 ### If support asks for detailed readings
 
-“Export JSON…” saves only the selected incident and its readings. The file may include IP and MAC addresses, the Wi-Fi network name and device identifiers. Use a private channel. “Export…” in Data & Privacy includes your entire history.
+“Export JSON…” saves only the selected incident and its readings. “Export…” in Data & Privacy includes your entire history. Both exports preserve network names, device names and raw data. They may include IP and MAC addresses or device identifiers. Use a private channel.
 
 ## Privacy and access
 

@@ -56,7 +56,7 @@ Une coupure brève peut survenir entre deux mesures. Le service de visio peut au
 
 ## Retrouver et partager
 
-Vous pouvez relire le résumé d’un incident, le copier ou l’enregistrer. TheAgent n’envoie rien automatiquement.
+L’interface et le résumé texte (.txt) suivent la langue choisie dans macOS. Les exports JSON sont toujours en anglais, même pour les anciens incidents. TheAgent n’envoie rien automatiquement.
 
 ### Retrouver un ralentissement
 
@@ -68,7 +68,7 @@ Dans « Incidents », sélectionnez le signalement. Attendez la fin de la captur
 
 ### Si le support demande les mesures détaillées
 
-« Exporter le JSON… » enregistre uniquement cet incident et ses mesures. Le fichier peut contenir des adresses IP et MAC, le nom du Wi-Fi et des identifiants d’équipements. Utilisez un canal privé. « Exporter… » dans « Données et confidentialité » inclut tout l’historique.
+« Exporter le JSON… » enregistre uniquement cet incident et ses mesures. Dans « Données et confidentialité », « Exporter… » inclut tout l’historique. Les deux exports conservent les noms des réseaux et des appareils ainsi que les données brutes. Ils peuvent contenir des adresses IP et MAC ou des identifiants d’équipements. Utilisez un canal privé.
 
 ## Données et accès
 

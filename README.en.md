@@ -26,7 +26,9 @@ TheAgent checks your Wi-Fi or Ethernet link, router, domain name resolution (DNS
 
 ## What stays on your Mac
 
-TheAgent keeps up to 90 days of history locally. After 48 hours it retains one reading every 15 minutes outside incidents. You can delete the history in **Data & Privacy**. Exports can contain network names, IP and MAC addresses or device identifiers. Review the JSON file before sharing it privately.
+TheAgent keeps up to 90 days of history locally. After 48 hours it retains one reading every 15 minutes outside incidents. You can delete the history in **Data & Privacy**.
+
+The **text summary (.txt)** uses the app’s language, English or French. **JSON exports** of a single incident or your entire history are always in English, even for older incidents. Network names, device names and raw data stay unchanged. The JSON file may include IP and MAC addresses or device identifiers. Review it before sharing it privately.
 
 Local Network access lets TheAgent test the router. macOS requires Location Services permission to reveal the Wi-Fi name and the access point’s address. TheAgent does not record your location.
 

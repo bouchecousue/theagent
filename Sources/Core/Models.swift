@@ -108,14 +108,18 @@ struct NetworkIdentityObservation: Codable, Equatable, Identifiable, Sendable {
 
     // Localize generated names on display, never SSIDs or vendor names.
     var localizedDisplayName: String {
+        displayName(in: .current)
+    }
+
+    func displayName(in strings: DiagnosticStrings) -> String {
         if displayName == wifiSSID { return displayName }
-        let kind = L10n.text(connectionKind)
+        let kind = strings.text(connectionKind)
         if let gatewayVendor, displayName == "\(gatewayVendor) · \(connectionKind)" {
             return "\(gatewayVendor) · \(kind)"
         }
         let prefix = "Réseau \(connectionKind)"
         guard displayName == prefix || displayName.hasPrefix(prefix + " · ") else { return displayName }
-        return L10n.format("Réseau %@", kind) + displayName.dropFirst(prefix.count)
+        return strings.format("Réseau %@", kind) + displayName.dropFirst(prefix.count)
     }
 
     var connectionSummary: String {
