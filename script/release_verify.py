@@ -211,6 +211,11 @@ def _framework(app):
     _require(info["CFBundleIdentifier"] == "org.sparkle-project.Sparkle"
              and info["CFBundleShortVersionString"] == "2.11.1", "Version de Sparkle incorrecte.")
     _signed(framework, framework / "Sparkle")
+    base = framework / "Versions/B"
+    _signed(base / "Autoupdate", base / "Autoupdate")
+    for path, binary in (("Updater.app", "Updater"), ("XPCServices/Downloader.xpc", "Downloader"),
+                         ("XPCServices/Installer.xpc", "Installer")):
+        _signed(base / path, base / path / "Contents/MacOS" / binary)
     for arch in ARCHES:
         deps = _run("otool", "-arch", arch, "-L", app / "Contents/MacOS/TheAgent")
         _require(b"/Sparkle.framework/Versions/B/Sparkle " in deps, "Sparkle non lié à l’application.")

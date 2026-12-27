@@ -37,6 +37,26 @@ xcodebuild archive \
     CODE_SIGNING_REQUIRED=YES \
     OTHER_CODE_SIGN_FLAGS="--timestamp"
 
+# We package the xcarchive directly, without Xcode's export step. Sign the
+# embedded Sparkle helpers first, then seal the framework and application.
+framework="$app_path/Contents/Frameworks/Sparkle.framework"
+sparkle="$framework/Versions/B"
+sign_release_code() {
+    /usr/bin/codesign --force --sign "$signing_identity" --timestamp --options runtime "$@"
+}
+sign_release_code "$sparkle/XPCServices/Installer.xpc"
+sign_release_code --preserve-metadata=entitlements "$sparkle/XPCServices/Downloader.xpc"
+sign_release_code "$sparkle/Autoupdate"
+sign_release_code "$sparkle/Updater.app"
+sign_release_code "$framework"
+sign_release_code --preserve-metadata=entitlements "$app_path"
+for target in "$sparkle/XPCServices/Installer.xpc" "$sparkle/XPCServices/Downloader.xpc" \
+              "$sparkle/Autoupdate" "$sparkle/Updater.app" "$framework" "$app_path"; do
+    /usr/bin/codesign --verify --strict --all-architectures \
+        "-R=anchor apple generic and certificate leaf[subject.OU] = \"$team_id\" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists" "$target"
+    /usr/bin/codesign --display --verbose=4 "$target" 2>&1 | grep '^Timestamp='
+done
+
 codesign --verify --deep --strict --verbose=2 "${app_path}"
 "${project_dir}/script/check_location_entitlement.sh" "${app_path}"
 codesign --display --verbose=4 "${app_path}"

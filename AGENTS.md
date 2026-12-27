@@ -20,6 +20,13 @@ Sans option, seul le contrôle préalable est exécuté. Le script télécharge
 les outils Sparkle 2.11.1 si nécessaire, vérifie l’empreinte SHA-256 prévue
 et utilise `.build/sparkle/2.11.1/bin/`.
 
+Le paquet est assemblé directement depuis l’archive Xcode. Conserver la
+signature explicite des deux services XPC, d’Autoupdate et d’Updater.app
+dans `script/release.sh`. Ensuite seulement, signer le framework et l’app.
+Vérifier Developer ID et l’horodatage des quatre exécutables avant tout
+envoi à Apple. La vérification globale de l’app peut réussir alors que
+des utilitaires imbriqués ont encore une signature ad hoc.
+
 **Conserver la même clé de signature Sparkle.** La clé privée reste dans
 le Trousseau du Mac de signature, sous le compte dédié
 `fr.bouchecousue.theagent.sparkle`. Seule la clé publique `SUPublicEDKey`
