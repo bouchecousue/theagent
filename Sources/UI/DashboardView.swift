@@ -116,25 +116,48 @@ private struct OverviewView: View {
     }
 
     private func hero(_ assessment: HealthAssessment) -> some View {
-        HStack(spacing: 24) {
+        VStack(alignment: .leading, spacing: 16) {
+            scoreSummary(assessment)
+            if let gateway = model.latestSnapshot?.gateway, let ping = GatewayPingReadout(gateway) {
+                Divider()
+                GatewayMetrics(ping: ping, reference: assessment.gatewayReferenceMilliseconds)
+            } else if let reference = assessment.gatewayReferenceMilliseconds {
+                Text(L10n.format("RTT habituel de la passerelle · %@", GatewayPingReadout.milliseconds(reference)))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(22)
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func scoreSummary(_ assessment: HealthAssessment) -> some View {
+        let hasScore = assessment.level != .unknown
+        return HStack(spacing: 24) {
             ZStack {
                 Circle().stroke(assessment.level.color.opacity(0.16), lineWidth: 12)
-                Circle().trim(from: 0, to: Double(assessment.score) / 100)
-                    .stroke(assessment.level.color, style: StrokeStyle(lineWidth: 12, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
+                if hasScore {
+                    Circle().trim(from: 0, to: Double(assessment.score) / 100)
+                        .stroke(assessment.level.color, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                }
                 VStack(spacing: 0) {
-                    Text("\(assessment.score)").font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
-                    Text("sur 100").font(.caption).foregroundStyle(.secondary)
+                    Text(hasScore ? String(assessment.score) : "—")
+                        .font(.system(size: 34, weight: .bold, design: .rounded).monospacedDigit())
+                    if hasScore { Text("sur 100").font(.caption).foregroundStyle(.secondary) }
                 }
             }
             .frame(width: 112, height: 112)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(L10n.format("Santé réseau %d sur 100, %@", assessment.score, assessment.level.label))
+            .accessibilityLabel(hasScore
+                ? L10n.format("Santé réseau %d sur 100, %@", assessment.score, assessment.level.label)
+                : L10n.text("Note globale indisponible"))
 
             VStack(alignment: .leading, spacing: 8) {
                 HealthPill(level: assessment.level)
                 Text(L10n.text(assessment.finding.title)).font(.title2.weight(.semibold))
                 Text(L10n.text(assessment.finding.explanation)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                ScoreDeductions(assessment: assessment)
                 if let date = model.latestSnapshot?.capturedAt {
                     Text(L10n.format("Dernière mesure %@", date.formatted(date: .omitted, time: .standard)))
                         .font(.caption).foregroundStyle(.tertiary)
@@ -142,8 +165,6 @@ private struct OverviewView: View {
             }
             Spacer()
         }
-        .padding(22)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func connectionDetails(_ snapshot: NetworkSnapshot) -> some View {
@@ -350,6 +371,9 @@ private struct ComponentCard: View {
                 if let score = component.score { Text("\(score)").font(.headline.monospacedDigit()) }
             }
             Text(L10n.diagnostic(component.summary)).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+            if component.awaitingConfirmation == true {
+                Text("Mesure à confirmer").font(.caption).foregroundStyle(.secondary)
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
@@ -374,7 +398,7 @@ private struct FindingCard: View {
             }
             ForEach(finding.evidence) { item in
                 HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                    Image(systemName: "info.circle").foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack { Text(L10n.text(item.label)).fontWeight(.medium); Text(L10n.text(item.value)).monospacedDigit().foregroundStyle(.secondary) }
                         Text(L10n.diagnostic(item.interpretation)).font(.caption).foregroundStyle(.secondary)

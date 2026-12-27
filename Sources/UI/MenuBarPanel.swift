@@ -18,7 +18,7 @@ struct MenuBarPanel: View {
                 }
                 Spacer()
                 if let assessment = model.assessment {
-                    Text("\(assessment.score)")
+                    Text(assessment.level == .unknown ? "—" : String(assessment.score))
                         .font(.system(size: 30, weight: .bold, design: .rounded).monospacedDigit())
                         .foregroundStyle(assessment.level.color)
                         .contentTransition(.numericText())

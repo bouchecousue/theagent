@@ -107,11 +107,7 @@ private struct ProbeCell: View {
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
-            if let latency = probe.latencyMilliseconds {
-                Text("\(Int(latency.rounded())) ms").font(.callout.monospacedDigit())
-            } else {
-                Text(probe.state == .failed ? L10n.text("Échec") : "—").font(.callout).foregroundStyle(probe.state == .failed ? .red : .secondary)
-            }
+            ProbeValue(probe: probe).font(.callout)
         }
         .frame(width: 72, alignment: .trailing)
         .accessibilityElement(children: .combine)

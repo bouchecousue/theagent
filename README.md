@@ -20,6 +20,9 @@ avec ses preuves, ses limites et une prochaine action sûre.
 TheAgent dit **« aucune anomalie détectée par les tests réalisés »**, jamais
 « tout le réseau est sain ».
 
+Le [barème de la 1.0.7](docs/DIAGNOSTIC.md) détaille les seuils Wi-Fi et Ethernet,
+la confirmation des pics et la référence apprise par réseau.
+
 ## Construire et lancer
 
 ```bash

@@ -86,7 +86,7 @@ private struct IncidentRow: View {
                 .font(.title3)
                 .foregroundStyle(incident.isActive ? .red : .secondary)
             VStack(alignment: .leading, spacing: 4) {
-                Text(L10n.text(incident.isActive ? "Capture en cours" : incident.finalAssessment?.finding.title ?? "Incident enregistré"))
+                Text(L10n.text(incident.isActive ? "Capture en cours" : incident.finalAssessment?.incidentFinding.title ?? "Incident enregistré"))
                     .font(.headline)
                     .lineLimit(2)
                 Text(incident.startedAt.formatted(date: .abbreviated, time: .shortened))
@@ -226,22 +226,33 @@ private struct IncidentDetailView: View {
                 TableColumn("Connexion") { snapshot in
                     Text(snapshot.networkIdentity?.connectionSummary ?? snapshot.interface.kind)
                 }
-                TableColumn("Passerelle") { snapshot in ProbeTableValue(probe: snapshot.gateway) }
-                TableColumn("DNS") { snapshot in ProbeTableValue(probe: snapshot.dns) }
-                TableColumn("HTTPS") { snapshot in ProbeTableValue(probe: snapshot.internet) }
+                TableColumn("Passerelle") { snapshot in ProbeValue(probe: snapshot.gateway) }
+                TableColumn("DNS") { snapshot in ProbeValue(probe: snapshot.dns) }
+                TableColumn("HTTPS") { snapshot in ProbeValue(probe: snapshot.internet) }
             }
             .frame(minHeight: 190, idealHeight: 250)
         }
     }
 
     private func assessmentSection(_ assessment: HealthAssessment) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let conclusion = assessment.incidentFinding
+        return VStack(alignment: .leading, spacing: 12) {
             Text("Conclusion au moment de la clôture").font(.headline)
-            Text(L10n.text(assessment.finding.title)).font(.title3.weight(.semibold))
-            Text(L10n.text(assessment.finding.explanation)).foregroundStyle(.secondary)
-            ForEach(assessment.finding.evidence) { evidence in
+            if assessment.level != .unknown {
+                Text(L10n.format("Santé réseau %d sur 100, %@", assessment.score, assessment.level.label))
+                    .font(.callout.weight(.medium).monospacedDigit())
+                ScoreDeductions(assessment: assessment)
+            }
+            if let reference = assessment.gatewayReferenceMilliseconds {
+                Text(L10n.format("RTT habituel de la passerelle à la clôture · %@", GatewayPingReadout.milliseconds(reference)))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+            Text(L10n.text(conclusion.title)).font(.title3.weight(.semibold))
+            Text(L10n.text(conclusion.explanation)).foregroundStyle(.secondary)
+            ForEach(conclusion.evidence) { evidence in
                 HStack(alignment: .top) {
-                    Image(systemName: "checkmark.circle").foregroundStyle(.secondary)
+                    Image(systemName: "info.circle").foregroundStyle(.secondary)
                     VStack(alignment: .leading) {
                         Text("\(L10n.text(evidence.label)) · \(L10n.text(evidence.value))").fontWeight(.medium)
                         Text(L10n.diagnostic(evidence.interpretation)).font(.caption).foregroundStyle(.secondary)
@@ -257,18 +268,5 @@ private struct IncidentDetailView: View {
         let end = incident.endedAt ?? Date()
         let interval = "\(incident.startedAt.formatted(date: .omitted, time: .standard)) → \(end.formatted(date: .omitted, time: .standard))"
         return "\(interval) · \(L10n.count(incident.snapshotIDs.count, singularKey: "%d mesure", pluralKey: "%d mesures"))"
-    }
-}
-
-private struct ProbeTableValue: View {
-    let probe: ProbeObservation
-
-    var body: some View {
-        if let latency = probe.latencyMilliseconds {
-            Text("\(Int(latency.rounded())) ms").monospacedDigit()
-        } else {
-            Text(probe.state == .failed ? "Échec" : "—")
-                .foregroundStyle(probe.state == .failed ? .red : .secondary)
-        }
     }
 }

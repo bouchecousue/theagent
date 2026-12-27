@@ -112,10 +112,25 @@ struct NetworkIdentityObservation: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
+struct PingStatistics: Codable, Equatable, Sendable {
+    let sent: Int
+    let received: Int
+    /// Median absolute deviation of the returned round trips in this burst.
+    let jitterMilliseconds: Double?
+
+    var lossFraction: Double {
+        guard sent > 0 else { return 0 }
+        return max(0, min(1, 1 - Double(received) / Double(sent)))
+    }
+}
+
 struct ProbeObservation: Codable, Equatable, Sendable {
     let state: MeasurementState
     let latencyMilliseconds: Double?
     let detail: String?
+
+    // A missing series is expected for old snapshots and non-ICMP probes.
+    var ping: PingStatistics? = nil
 
     static func measured(_ latency: Double, detail: String? = nil) -> ProbeObservation {
         ProbeObservation(state: .measured, latencyMilliseconds: latency, detail: detail)
@@ -218,6 +233,7 @@ enum AppSection: String, CaseIterable, Identifiable, Sendable {
 enum HealthLevel: String, Codable, Sendable {
     case excellent
     case good
+    case acceptable
     case degraded
     case critical
     case unknown
@@ -226,6 +242,7 @@ enum HealthLevel: String, Codable, Sendable {
         switch self {
         case .excellent: L10n.text("Excellent")
         case .good: L10n.text("Correct")
+        case .acceptable: L10n.text("Acceptable")
         case .degraded: L10n.text("Dégradé")
         case .critical: L10n.text("Critique")
         case .unknown: L10n.text("Non mesuré")
@@ -239,6 +256,9 @@ struct ComponentHealth: Codable, Equatable, Identifiable, Sendable {
     let score: Int?
     let level: HealthLevel
     let summary: String
+    // Nil for incidents recorded before 1.0.7.
+    var deduction: Int? = nil
+    var awaitingConfirmation: Bool? = nil
 }
 
 struct DiagnosticEvidence: Codable, Equatable, Identifiable, Sendable {
@@ -275,6 +295,9 @@ struct HealthAssessment: Codable, Equatable, Sendable {
     let level: HealthLevel
     let components: [ComponentHealth]
     let finding: DiagnosticFinding
+    var gatewayReferenceMilliseconds: Double? = nil
+    var pathDeduction: Int? = nil
+    var thermalDeduction: Int? = nil
 }
 
 struct IncidentRecord: Codable, Equatable, Identifiable, Sendable {

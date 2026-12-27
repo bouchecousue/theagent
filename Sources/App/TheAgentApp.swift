@@ -45,14 +45,14 @@ struct TheAgentApp: App {
     }
 
     private var menuTitle: String {
-        model.assessment.map { "\($0.score)" } ?? "…"
+        model.assessment.map { $0.level == .unknown ? "—" : String($0.score) } ?? "…"
     }
 
     private var menuSymbol: String {
         guard let level = model.assessment?.level else { return "network" }
         return switch level {
         case .excellent: "checkmark.circle.fill"
-        case .good: "network"
+        case .good, .acceptable: "network"
         case .degraded: "exclamationmark.triangle.fill"
         case .critical: "xmark.octagon.fill"
         case .unknown: "questionmark.circle"

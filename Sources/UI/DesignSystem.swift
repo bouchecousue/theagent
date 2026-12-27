@@ -5,6 +5,7 @@ extension HealthLevel {
         switch self {
         case .excellent: .green
         case .good: .teal
+        case .acceptable: .yellow
         case .degraded: .orange
         case .critical: .red
         case .unknown: .secondary
@@ -15,6 +16,7 @@ extension HealthLevel {
         switch self {
         case .excellent: "checkmark.circle.fill"
         case .good: "checkmark.circle"
+        case .acceptable: "minus.circle"
         case .degraded: "exclamationmark.triangle.fill"
         case .critical: "xmark.octagon.fill"
         case .unknown: "questionmark.circle"

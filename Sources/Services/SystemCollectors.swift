@@ -44,7 +44,7 @@ struct ProbeCoordinator: Sendable {
 
         let path = await pathValue
         let route = await routeValue
-        async let gatewayValue = Self.gatewayProbe(address: route.gateway)
+        async let gatewayValue = GatewayPing.probe(address: route.gateway)
         let dns = await dnsValue
         let publicDiagnostics = await publicInternetValue
         let internet = Self.primaryInternetObservation(publicDiagnostics)
@@ -147,24 +147,6 @@ struct ProbeCoordinator: Sendable {
             detail: diagnostic.message
         )
     }
-
-    private static func gatewayProbe(address: String?) async -> ProbeObservation {
-        guard let address else { return .unavailable("Passerelle non déterminée") }
-        let result = await ProcessRunner.run(
-            executable: "/sbin/ping",
-            arguments: ["-n", "-q", "-c", "1", "-W", "1000", address]
-        )
-        guard result.status == 0 else {
-            return .failed("La passerelle ne répond pas à cette sonde ICMP ; un filtrage reste possible")
-        }
-        let pattern = #"(?:round-trip|rtt).* = [^/]+/([0-9.]+)/"#
-        if let match = result.output.firstMatch(of: try! Regex(pattern)),
-           let latency = Double(String(match.output[1].substring!)) {
-            return .measured(latency, detail: "ICMP vers \(address)")
-        }
-        return .unavailable("Réponse reçue, durée non interprétable")
-    }
-
 }
 
 @MainActor
@@ -218,33 +200,57 @@ enum SystemRouteReader {
 struct ProcessResult: Sendable {
     let status: Int32
     let output: String
+    let timedOut: Bool
 
-    init(status: Int32, output: String) {
+    init(status: Int32, output: String, timedOut: Bool = false) {
         self.status = status
         self.output = output
+        self.timedOut = timedOut
     }
 }
 
 enum ProcessRunner {
-    static func run(executable: String, arguments: [String]) async -> ProcessResult {
-        await Task.detached(priority: .utility) {
-            let process = Process()
-            let pipe = Pipe()
-            process.executableURL = URL(fileURLWithPath: executable)
-            process.arguments = arguments
-            process.standardOutput = pipe
-            process.standardError = pipe
-            do {
-                try process.run()
-                process.waitUntilExit()
-                let data = pipe.fileHandleForReading.readDataToEndOfFile()
-                return ProcessResult(status: process.terminationStatus, output: String(decoding: data, as: UTF8.self))
-            } catch {
-                return ProcessResult(status: -1, output: "")
+    static func run(executable: String, arguments: [String], timeout: TimeInterval? = nil) async -> ProcessResult {
+        await withCheckedContinuation { continuation in
+            // Blocking waits must not occupy a Swift concurrency worker.
+            DispatchQueue.global(qos: .utility).async {
+                continuation.resume(returning: runBlocking(executable: executable, arguments: arguments, timeout: timeout))
             }
-        }.value
+        }
     }
 
+    private static func runBlocking(executable: String, arguments: [String], timeout: TimeInterval?) -> ProcessResult {
+        let process = Process()
+        let pipe = Pipe()
+        process.executableURL = URL(fileURLWithPath: executable)
+        process.arguments = arguments
+        process.standardOutput = pipe
+        process.standardError = pipe
+        let completion = DispatchSemaphore(value: 0)
+        if timeout != nil {
+            process.environment = ["LC_ALL": "C"]
+            process.terminationHandler = { _ in completion.signal() }
+        }
+        do {
+            try process.run()
+            if let timeout {
+                if completion.wait(timeout: .now() + timeout) == .timedOut {
+                    if process.isRunning { process.terminate() }
+                    if completion.wait(timeout: .now() + 0.25) == .timedOut, process.isRunning {
+                        kill(process.processIdentifier, SIGKILL)
+                    }
+                    return ProcessResult(status: -1, output: "", timedOut: true)
+                }
+            } else {
+                process.waitUntilExit()
+            }
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            let status = process.terminationReason == .exit ? process.terminationStatus : -1
+            return ProcessResult(status: status, output: String(decoding: data, as: UTF8.self))
+        } catch {
+            return ProcessResult(status: -1, output: "")
+        }
+    }
 }
 
 private enum SystemInterfaceReader {
