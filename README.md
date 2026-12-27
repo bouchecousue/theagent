@@ -20,7 +20,7 @@ TheAgent vérifie la liaison Wi-Fi ou Ethernet, le routeur, la résolution des n
 
 ## Installer et obtenir de l’aide
 
-- **macOS 14 ou version ultérieure**, sur Mac Intel ou Apple Silicon. Dans la [dernière version](https://github.com/bouchecousue/theagent/releases/latest), téléchargez le paquet [TheAgent-1.0.10.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.10/TheAgent-1.0.10.pkg) et ouvrez-le. Le paquet [TheAgent-1.0.10-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.10/TheAgent-1.0.10-Jamf.pkg) est destiné aux déploiements administrés.
+- **macOS 14 ou version ultérieure**, sur Mac Intel ou Apple Silicon. Dans la [dernière version](https://github.com/bouchecousue/theagent/releases/latest), téléchargez le paquet [TheAgent-1.0.11.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11.pkg) et ouvrez-le. Le paquet [TheAgent-1.0.11-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11-Jamf.pkg) est destiné aux déploiements administrés.
 - **Langue** — TheAgent suit les préférences de macOS en français et en anglais. Pour choisir une autre langue pour TheAgent, allez dans Réglages Système → Général → Langue et région → Applications, puis relancez l’application.
 - **[Aide hors ligne](docs/Aide.md) à partir de la 1.0.8** — Cliquez sur **?** dans la barre des menus de TheAgent ou sur **Aide → Aide de TheAgent**. Recherchez « visio », « Wi-Fi » ou « partage » pour trouver la marche à suivre.
 
