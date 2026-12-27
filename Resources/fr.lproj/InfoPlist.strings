@@ -1,0 +1,4 @@
+"NSLocationWhenInUseUsageDescription" = "TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.";
+"NSLocationUsageDescription" = "TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.";
+"NSLocalNetworkUsageDescription" = "TheAgent utilise le réseau local pour tester la passerelle et identifier les équipements réseau proches. Aucune donnée n’est envoyée automatiquement.";
+"NSHumanReadableCopyright" = "© 2026 BoucheCousue";

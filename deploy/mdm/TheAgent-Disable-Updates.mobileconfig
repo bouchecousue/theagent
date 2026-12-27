@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadContent</key>
+            <dict>
+                <key>fr.bouchecousue.theagent</key>
+                <dict>
+                    <key>Forced</key>
+                    <array>
+                        <dict>
+                            <key>mcx_preference_settings</key>
+                            <dict>
+                                <key>DisableAppUpdates</key>
+                                <true/>
+                            </dict>
+                        </dict>
+                    </array>
+                </dict>
+            </dict>
+            <key>PayloadDisplayName</key>
+            <string>TheAgent — DisableAppUpdates</string>
+            <key>PayloadIdentifier</key>
+            <string>fr.bouchecousue.theagent.mdm.disableupdates.preferences</string>
+            <key>PayloadOrganization</key>
+            <string>BoucheCousue</string>
+            <key>PayloadType</key>
+            <string>com.apple.ManagedClient.preferences</string>
+            <key>PayloadUUID</key>
+            <string>A5AC0AEC-2851-4407-88F3-59DE65C1F240</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Désactive la recherche et l’installation de mises à jour depuis TheAgent. Le déploiement par paquet reste possible.</string>
+    <key>PayloadDisplayName</key>
+    <string>TheAgent — Désactiver les mises à jour intégrées</string>
+    <key>PayloadIdentifier</key>
+    <string>fr.bouchecousue.theagent.mdm.disableupdates</string>
+    <key>PayloadOrganization</key>
+    <string>BoucheCousue</string>
+    <key>PayloadScope</key>
+    <string>System</string>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>A53E5AFD-9572-4AC7-81CC-0691105D505B</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>

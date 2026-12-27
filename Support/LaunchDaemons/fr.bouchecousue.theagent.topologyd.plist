@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>fr.bouchecousue.theagent.topologyd</string>
+    <key>BundleProgram</key>
+    <string>Contents/MacOS/TheAgentTopologyDaemon</string>
+    <key>MachServices</key>
+    <dict>
+        <key>fr.bouchecousue.theagent.topologyd</key>
+        <true/>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>KeepAlive</key>
+    <false/>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>

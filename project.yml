@@ -1,0 +1,87 @@
+name: TheAgent
+options:
+  bundleIdPrefix: fr.bouchecousue
+  developmentLanguage: fr
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.1
+  NetworkCheckKit:
+    path: Packages/NetworkCheckKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  TheAgent:
+    type: application
+    platform: macOS
+    dependencies:
+      - package: Sparkle
+      - package: NetworkCheckKit
+      - target: TheAgentTopologyDaemon
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.bouchecousue.theagent
+        PRODUCT_NAME: TheAgent
+        MARKETING_VERSION: 1.0.12
+        CURRENT_PROJECT_VERSION: 13
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Support/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: TheAgent
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: fr
+        INFOPLIST_KEY_CFBundleLocalizations: [fr, en]
+        INFOPLIST_KEY_CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        INFOPLIST_KEY_CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 BoucheCousue"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_LSUIElement: NO
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: TheAgent utilise le réseau local pour tester la passerelle et identifier les équipements réseau proches. Aucune donnée n’est envoyée automatiquement.
+        INFOPLIST_KEY_NSLocationUsageDescription: TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Support/TheAgent.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+    sources:
+      - Sources
+      - path: Resources
+        buildPhase: resources
+      - path: Support/LaunchDaemons/fr.bouchecousue.theagent.topologyd.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchDaemons
+  TheAgentTopologyDaemon:
+    type: tool
+    platform: macOS
+    sources:
+      - Helper
+      - Sources/Shared/TopologyXPCProtocol.swift
+    settings:
+      base:
+        PRODUCT_NAME: TheAgentTopologyDaemon
+        PRODUCT_BUNDLE_IDENTIFIER: fr.bouchecousue.theagent.topologyd
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+  TheAgentTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: TheAgent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.bouchecousue.theagent.tests
+        GENERATE_INFOPLIST_FILE: YES
