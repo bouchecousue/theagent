@@ -45,7 +45,7 @@
 "permissions.title" = "Why are these permissions needed?";
 "permissions.body" = "Local Network access lets the app test your router and identify nearby equipment. macOS requires Location access to reveal the Wi-Fi network name and access point address. TheAgent does not record your location.";
 "connections.title" = "Which services does the app contact?";
-"connections.body" = "DNS and HTTPS tests use Cloudflare. To identify your provider, TheAgent queries Team Cymru using your public IP address and may consult RIPE Database. MAC address vendor lookups run on your Mac.";
+"connections.body" = "DNS and HTTPS tests use Cloudflare. To identify your provider, TheAgent queries Team Cymru using your public IP address and may consult RIPE Database. MAC address vendor lookups run on your Mac. To check for updates, TheAgent contacts GitHub over HTTPS without sending your diagnostics.";
 "history.title" = "Keep or delete readings";
 "history.body" = "History covers up to 90 days. After 48 hours, TheAgent keeps one reading per 15-minute interval outside incidents. Choosing Delete History… removes local readings and incidents after confirmation. Files you previously exported remain separate.";
 
@@ -64,6 +64,8 @@
 "more.intro" = "TheAgent is free and open source software from BoucheCousue. This guide is available offline. The links below require an internet connection.";
 "language.title" = "Change the language";
 "language.body" = "TheAgent follows your macOS language preferences and supports English and French. To change only the app’s language, open System Settings → General → Language & Region → Applications. Choose TheAgent, then quit and reopen the app.";
+"updates.title" = "Update TheAgent";
+"updates.body" = "In Data & Privacy, click “Check for Updates…”. Daily checks are off by default. If you turn them on, you can also choose to install updates when you quit TheAgent. macOS may require administrator approval. If your organization manages updates, a message appears in place of these options.";
 "contribute.title" = "Report an app issue";
 "contribute.body" = "On GitHub, include your macOS and TheAgent versions, the steps you took and what happened. Keep network exports and screenshots containing personal information out of public discussions.";
 "github" = "View the project on GitHub";

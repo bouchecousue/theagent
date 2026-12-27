@@ -7,6 +7,7 @@ struct SettingsView: View {
     var body: some View {
         Form {
             PermissionSettingsSection(permissions: model.permissions)
+            UpdateSettingsView()
             TopologyHelperSettingsSection(helper: model.topologyHelper)
             Section("Mode local") {
                 LabeledContent("Conservation", value: L10n.text("90 jours sur ce Mac"))

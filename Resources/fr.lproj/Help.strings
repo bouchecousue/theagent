@@ -45,7 +45,7 @@
 "permissions.title" = "Pourquoi ces autorisations ?";
 "permissions.body" = "L’accès au réseau local sert à tester le routeur et à reconnaître les équipements proches. macOS exige la localisation pour révéler le nom du réseau Wi-Fi et l’adresse de la borne. TheAgent n’enregistre pas votre position.";
 "connections.title" = "Quels services sont contactés ?";
-"connections.body" = "Les tests DNS et HTTPS utilisent Cloudflare. Pour identifier l’opérateur, TheAgent interroge Team Cymru à partir de l’adresse IP publique et peut consulter RIPE Database. La recherche du constructeur d’une adresse MAC se fait sur le Mac.";
+"connections.body" = "Les tests DNS et HTTPS utilisent Cloudflare. Pour identifier l’opérateur, TheAgent interroge Team Cymru à partir de l’adresse IP publique et peut consulter RIPE Database. La recherche du constructeur d’une adresse MAC se fait sur le Mac. Pour rechercher une mise à jour, TheAgent contacte GitHub en HTTPS sans envoyer vos diagnostics.";
 "history.title" = "Conserver ou supprimer les mesures";
 "history.body" = "L’historique remonte jusqu’à 90 jours. Après 48 heures, TheAgent garde un relevé par tranche de 15 minutes en dehors des incidents. « Supprimer l’historique… » efface les mesures et incidents locaux après confirmation. Les fichiers déjà exportés restent séparés.";
 
@@ -64,6 +64,8 @@
 "more.intro" = "TheAgent est un logiciel libre de BoucheCousue. Cette aide reste disponible hors ligne. Les liens ci-dessous nécessitent une connexion Internet.";
 "language.title" = "Changer de langue";
 "language.body" = "TheAgent suit les préférences de langue de macOS et propose le français et l’anglais. Pour modifier la langue de cette application uniquement, ouvrez Réglages Système → Général → Langue et région → Applications. Choisissez TheAgent, puis quittez et relancez l’application.";
+"updates.title" = "Mettre TheAgent à jour";
+"updates.body" = "Dans « Données et confidentialité », cliquez sur « Rechercher des mises à jour… ». La recherche quotidienne est désactivée par défaut. Si vous l’activez, vous pouvez aussi choisir d’installer les mises à jour en quittant TheAgent. macOS peut demander l’accord d’un administrateur. Si votre organisation gère les mises à jour, un message remplace ces options.";
 "contribute.title" = "Signaler un problème dans l’application";
 "contribute.body" = "Sur GitHub, indiquez les versions de macOS et de TheAgent, les étapes et le résultat observé. Gardez les exports réseau et les captures contenant des données personnelles hors des discussions publiques.";
 "github" = "Consulter le projet sur GitHub";

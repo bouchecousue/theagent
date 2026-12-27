@@ -24,6 +24,14 @@ TheAgent vérifie la liaison Wi-Fi ou Ethernet, le routeur, la résolution des n
 - **Langue** — TheAgent suit les préférences de macOS en français et en anglais. Pour choisir une autre langue pour TheAgent, allez dans Réglages Système → Général → Langue et région → Applications, puis relancez l’application.
 - **[Aide hors ligne](docs/Aide.md) à partir de la 1.0.8** — Cliquez sur **?** dans la barre des menus de TheAgent ou sur **Aide → Aide de TheAgent**. Recherchez « visio », « Wi-Fi » ou « partage » pour trouver la marche à suivre.
 
+## Mettre TheAgent à jour
+
+Sur un Mac personnel, utilisez le paquet `.pkg` pour la première installation ou pour mettre à jour une ancienne version qui ne propose pas encore cette fonction.
+
+Dans **Données et confidentialité → Mises à jour de TheAgent**, cliquez sur **Rechercher des mises à jour…**. La recherche quotidienne est désactivée par défaut. Si vous l’activez, vous pouvez aussi autoriser l’installation automatique quand vous quittez TheAgent. macOS peut demander l’accord d’un administrateur.
+
+TheAgent utilise Sparkle pour rechercher les mises à jour sur GitHub en HTTPS, sans transmettre vos diagnostics. Le flux de mises à jour et les archives téléchargées sont signés.
+
 ## Ce qui reste sur le Mac
 
 L’historique est conservé localement jusqu’à 90 jours. Après 48 heures, TheAgent garde un relevé par tranche de 15 minutes en dehors des incidents. **Données et confidentialité** permet de le supprimer.
@@ -37,6 +45,8 @@ Les tests DNS et HTTPS utilisent Cloudflare. Pour identifier l’opérateur, The
 ## Pour les équipes informatiques
 
 Le [guide Jamf Pro](https://github.com/bouchecousue/theagent/wiki/Jamf-Pro) couvre le profil de gestion, le paquet, le groupe pilote, les vérifications dans la session et le retrait. Il est aussi [disponible dans le dépôt](docs/Jamf-Pro.md). Le [profil fourni](deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approuve le service de découverte Ethernet LLDP/CDP. Les autorisations de réseau local et de localisation restent distinctes.
+
+Pour gérer les mises à jour exclusivement avec Jamf Pro, imposez la préférence booléenne `DisableAppUpdates` à `true` dans le domaine `fr.bouchecousue.theagent`. TheAgent désactive alors les recherches manuelles et automatiques et indique que votre organisation gère les mises à jour.
 
 ## Compiler et contribuer
 

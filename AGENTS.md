@@ -3,28 +3,56 @@
 ## Préparer et publier une version
 
 Depuis le Mac de signature, utiliser [script/publish.py](script/publish.py).
-Partir d’une branche `main` propre, déjà poussée. Laisser le script choisir
-le prochain numéro de build et mettre à jour le projet. Remplacer `1.0.10`
+Partir d’une branche `main` propre. Les contrôles et la préparation acceptent
+des commits locaux en avance sur GitHub. Les pousser avant publication.
+Laisser le script choisir
+le prochain numéro de build et mettre à jour le projet. Remplacer `1.0.13`
 par le numéro demandé, sans préfixe `v`.
 
-```zsh
-./script/publish.py 1.0.10 --check
-./script/publish.py 1.0.10 --publish
-./script/publish.py 1.0.10 --verify
-```
+| Action | Commande |
+| --- | --- |
+| Vérifier les prérequis | `./script/publish.py 1.0.13 --check` |
+| Préparer sans publier | `./script/publish.py 1.0.13 --prepare` |
+| Publier sur demande | `./script/publish.py 1.0.13 --publish` |
+| Contrôler une version publique | `./script/publish.py 1.0.13 --verify` |
 
-Sans option, seul le contrôle préalable est exécuté. `--prepare` soumet les
-deux paquets à Apple sans publier sur GitHub. Réserver `--publish` aux versions
-dont la publication est demandée. Ce mode inclut les tests, la préparation,
-le commit de version, le tag, la release, la relecture des téléchargements
-et la mise à jour des deux guides Jamf Pro du wiki.
+Sans option, seul le contrôle préalable est exécuté. Le script télécharge
+les outils Sparkle 2.11.1 si nécessaire, vérifie l’empreinte SHA-256 prévue
+et utilise `.build/sparkle/2.11.1/bin/`.
 
-Conserver `.build/publish/` en cas d’interruption et relancer la même commande.
-Garder les journaux, les références Apple, la clé et sa configuration hors du
-dépôt. Voir [le guide de publication](docs/DEPLOYMENT.md) pour les prérequis,
-les notes de version et la reprise.
+**Conserver la même clé de signature Sparkle.** La clé privée reste dans
+le Trousseau du Mac de signature, sous le compte dédié
+`fr.bouchecousue.theagent.sparkle`. Seule la clé publique `SUPublicEDKey`
+figure dans [Support/Info.plist](Support/Info.plist). Si la clé manque ou
+ne correspond plus, arrêter la publication et rétablir l’accès à la clé
+d’origine. Ne jamais en générer une nouvelle pour reprendre une version.
 
-## Procédure manuelle de notarisation
+Depuis la 1.0.11, `--prepare` teste et prépare la version sans publier sur
+GitHub. La préparation comprend **trois soumissions à Apple**. Le script
+notarise le composant Jamf, puis l’installateur graphique qui l’embarque,
+puis une archive ZIP de l’application. Il agrafe le ticket à l’application
+extraite, recrée le ZIP final et signe ce ZIP et le flux avec Sparkle.
+
+Réserver `--publish` aux versions dont la publication est demandée. Ce mode
+inclut la préparation ou reprend celle qui est déjà validée. Il pousse le
+commit et le tag, contrôle le brouillon, publie la version puis vérifie les
+téléchargements et le [flux public](https://github.com/bouchecousue/theagent/releases/latest/download/appcast.xml)
+avant de synchroniser les deux guides Jamf Pro du wiki. Les six fichiers
+attendus sont `TheAgent-<version>.pkg`, `TheAgent-<version>-Jamf.pkg`,
+`TheAgent-<version>.zip`, `appcast.xml`, `SHA256SUMS` et `LICENSE`.
+Utiliser `--verify` avec le tag local pour contrôler une version publique.
+
+En cas d’interruption, conserver tout `.build/publish/` et reprendre sur le
+même Mac. Si un envoi est incertain, vérifier l’historique Apple avant de
+relancer la même commande. Garder les journaux, les références Apple,
+les clés privées et leur configuration hors du dépôt. Voir
+[Déploiement](docs/DEPLOYMENT.md) pour la reprise et le test sur Mac pilote.
+
+## Procédure historique de notarisation manuelle avant la 1.0.11
+
+Cette procédure décrit les deux PKG de la 1.0.8. Pour toute version avec
+Sparkle, utiliser `publish.py` ci-dessus afin de produire également le ZIP
+de mise à jour et le flux signés.
 
 Pour la 1.0.8, Apple a accepté deux soumissions avec une **clé d’équipe
 App Store Connect**. Soumettre d’abord le composant Jamf, puis l’installateur

@@ -20,6 +20,7 @@ struct TheAgentApp: App {
         Window("TheAgent", id: "dashboard") {
             DashboardView()
                 .environmentObject(model)
+                .environmentObject(model.updates)
         }
         .defaultSize(width: 1_080, height: 720)
         .windowResizability(.contentMinSize)
@@ -35,6 +36,7 @@ struct TheAgentApp: App {
                 Button(L10n.text("À propos de TheAgent")) {
                     AboutPanelPresenter.show()
                 }
+                UpdateMenuItem(updates: model.updates)
             }
 
             CommandMenu("Diagnostic") {
@@ -63,6 +65,17 @@ struct TheAgentApp: App {
         case .degraded: "exclamationmark.triangle.fill"
         case .critical: "xmark.octagon.fill"
         case .unknown: "questionmark.circle"
+        }
+    }
+}
+
+private struct UpdateMenuItem: View {
+    @ObservedObject var updates: AppUpdates
+
+    var body: some View {
+        if !updates.managed {
+            Button("Rechercher des mises à jour…") { updates.checkNow() }
+                .disabled(!updates.canCheck)
         }
     }
 }

@@ -116,7 +116,7 @@ private struct HelpTopic: Identifiable {
         HelpTopic(id: "share", symbol: "square.and.arrow.up", sections: ["timeline", "record", "send"]),
         HelpTopic(id: "privacy", symbol: "hand.raised", sections: ["permissions", "connections", "history"]),
         HelpTopic(id: "fix", symbol: "wrench.and.screwdriver", sections: ["noData", "noWiFi", "noPing", "ethernet"]),
-        HelpTopic(id: "more", symbol: "book", sections: ["language", "contribute"])
+        HelpTopic(id: "more", symbol: "book", sections: ["language", "updates", "contribute"])
     ]
 
     private static let english = Bundle.main.preferredLocalizations.first == "en"

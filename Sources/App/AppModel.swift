@@ -10,7 +10,10 @@ enum IncidentTransition: Sendable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    @Published private(set) var archive: LocalArchive = .empty
+    let updates = AppUpdates()
+    @Published private(set) var archive: LocalArchive = .empty {
+        didSet { updates.captureChanged(activeIncident != nil) }
+    }
     @Published private(set) var assessment: HealthAssessment?
     @Published private(set) var isCollecting = false
     @Published private(set) var isDiscoveringTopology = false
@@ -47,7 +50,10 @@ final class AppModel: ObservableObject {
             guard let self, self.hasStartedMonitoring else { return }
             self.refreshWiFi()
         }
-        Task { await loadArchive() }
+        Task {
+            await loadArchive()
+            updates.start()
+        }
     }
 
     var latestSnapshot: NetworkSnapshot? { archive.snapshots.last }

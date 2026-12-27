@@ -80,7 +80,7 @@ Local Network access lets the app test your router and identify nearby equipment
 
 ### Which services does the app contact?
 
-DNS and HTTPS tests use Cloudflare. To identify your provider, TheAgent queries Team Cymru using your public IP address and may consult RIPE Database. MAC address vendor lookups run on your Mac.
+DNS and HTTPS tests use Cloudflare. To identify your provider, TheAgent queries Team Cymru using your public IP address and may consult RIPE Database. MAC address vendor lookups run on your Mac. To check for updates, TheAgent contacts GitHub over HTTPS without sending your diagnostics.
 
 ### Keep or delete readings
 
@@ -113,6 +113,10 @@ TheAgent is free and open source software from BoucheCousue. This guide is avail
 ### Change the language
 
 TheAgent follows your macOS language preferences and supports English and French. To change only the app’s language, open System Settings → General → Language & Region → Applications. Choose TheAgent, then quit and reopen the app.
+
+### Update TheAgent
+
+In Data & Privacy, click “Check for Updates…”. Daily checks are off by default. If you turn them on, you can also choose to install updates when you quit TheAgent. macOS may require administrator approval. If your organization manages updates, a message appears in place of these options.
 
 ### Report an app issue
 

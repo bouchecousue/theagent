@@ -2,6 +2,12 @@
 "Chronologie" = "Timeline";
 "Incidents" = "Incidents";
 "Données et confidentialité" = "Data & Privacy";
+"Mises à jour de TheAgent" = "TheAgent Updates";
+"Votre organisation gère les mises à jour de TheAgent sur ce Mac." = "Your organization manages TheAgent updates on this Mac.";
+"Rechercher les mises à jour chaque jour" = "Check for updates daily";
+"Installer les mises à jour en quittant TheAgent" = "Install updates when I quit TheAgent";
+"Rechercher des mises à jour…" = "Check for Updates…";
+"TheAgent contacte GitHub en HTTPS sans envoyer vos diagnostics. macOS peut demander l’autorisation d’un administrateur pour installer une mise à jour." = "TheAgent contacts GitHub over HTTPS without sending your diagnostics. macOS may require administrator approval to install an update.";
 "TheAgent Local" = "TheAgent Local";
 "90 jours sur ce Mac" = "90 days on this Mac";
 "Actualiser" = "Refresh";

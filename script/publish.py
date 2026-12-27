@@ -17,6 +17,7 @@ import tempfile
 import release_apple as apple
 import release_docs as docs
 import release_github as github
+import release_sparkle as sparkle
 import release_tests
 from release_verify import verify
 
@@ -100,6 +101,45 @@ def checkout(parent, revision):
         git("worktree", "remove", "--force", str(source))
 
 
+def configure(version):
+    env = apple.configure()
+    if "appcast.xml" not in github.names(version):
+        return env
+    revision = "2.11.1"
+    checksum = "d1ab0b72bb04127d1bc3c530a65521a69399149c772d18937e4b5a18a73ade98"
+    url = f"https://github.com/sparkle-project/Sparkle/releases/download/{revision}/Sparkle-{revision}.tar.xz"
+    folder = ROOT / ".build/sparkle" / revision
+    tools = folder / "bin"
+    tools.mkdir(mode=0o700, parents=True, exist_ok=True)
+    archive = folder / "release.tar.xz"
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        if not archive.exists():
+            path = Path(temp) / archive.name
+            apple._run(["curl", "-q", "--proto", "=https", "-fsSL", "--retry", "3",
+                        "-o", str(path), url], env, "Téléchargement de Sparkle", 300)
+            require(github.sha(path) == checksum, "Archive Sparkle non conforme.")
+            path.replace(archive)
+        require(github.sha(archive) == checksum, "Archive Sparkle non conforme.")
+        binaries = ("generate_keys", "sign_update")
+        apple._run(["tar", "-xf", str(archive), "-C", temp, *("./bin/" + s for s in binaries)],
+                   env, "Extraction des outils Sparkle")
+        for name in binaries:
+            original, dest = Path(temp) / "bin" / name, tools / name
+            if not dest.exists():
+                original.replace(dest)
+            else:
+                require(not dest.is_symlink() and github.sha(original) == github.sha(dest),
+                        f"Outil Sparkle modifié — {name}.")
+            apple._run(["codesign", "--verify", "--strict", str(dest)], env, "Signature de " + name)
+    account = "fr.bouchecousue.theagent.sparkle"
+    public = apple._run([str(tools / "generate_keys"), "--account", account, "-p"],
+                        env, "Accès à la clé Sparkle du Trousseau").strip()
+    require(public and public == plistlib.loads((ROOT / "Support/Info.plist").read_bytes())["SUPublicEDKey"],
+            "La clé Sparkle du Trousseau ne correspond pas à celle de TheAgent.")
+    env.update(SPARKLE_ACCOUNT=account, SPARKLE_BIN=str(tools))
+    return env
+
+
 def component(source, work, version, build, env, target):
     print("Compilation universelle et signature Developer ID…", flush=True)
     env = build_env(env)
@@ -112,13 +152,15 @@ def component(source, work, version, build, env, target):
             "Version ou build incorrect dans l’application signée.")
     env.update(APP_PATH=str(app), RELEASE_STAMP=archives[0].parent.name)
     command(source, work, "jamf", ["./script/package_jamf.sh", "--sign-only"], env)
+    if "appcast.xml" in github.names(version):
+        sparkle.stage_app(app, work)
     os.replace(archives[0].parent / target.name, target)
 
 
 def prepare(source, work, version, build, env):
     stage, dist = work / "packages", work / "dist"
     stage.mkdir(exist_ok=True)
-    app_name, jamf_name, _, _ = github.names(version)
+    app_name, jamf_name, _, _, *updates = github.names(version)
     jamf, gui = stage / app_name, stage / f"TheAgent-{version}-Installer.pkg"
     if not jamf.exists():
         require(not gui.exists() and not (work / "apple").exists(), "Composant d’origine manquant.")
@@ -135,10 +177,12 @@ def prepare(source, work, version, build, env):
 
     # Rename in a separate directory: the graphical download takes the component's old name.
     dist.mkdir(exist_ok=True)
+    if updates:
+        sparkle.prepare(work, dist, version, build, env)
     for src, name in [(gui, app_name), (jamf, jamf_name), (source / "LICENSE", "LICENSE")]:
         shutil.copyfile(src, dist / name)
     (dist / "SHA256SUMS").write_text("".join(
-        f"{github.sha(dist / name)}  {name}\n" for name in (app_name, jamf_name)))
+        f"{github.sha(dist / name)}  {name}\n" for name in (app_name, jamf_name, *updates)))
     verify(dist, source, version, build)
     return {name: github.sha(dist / name) for name in github.names(version)}
 
@@ -149,7 +193,7 @@ def remote(tag):
     return refs["refs/heads/main"], refs.get(f"refs/tags/{tag}", ""), refs.get(f"refs/tags/{tag}^{{}}", "")
 
 
-def check_git(tag, base, commit):
+def check_git(tag, base, commit, allow_local=False):
     require(clean() in (base, commit), "Les sources ont changé depuis le début de la préparation.")
     main, tagged, peeled = remote(tag)
     local = git("tag", "--list", tag)
@@ -159,7 +203,8 @@ def check_git(tag, base, commit):
         require(commit and main == peeled == commit and local and git("rev-parse", tag) == tagged,
                 "Tag distant déjà utilisé ou modifié.")
     else:
-        require(main == base, "main a avancé sur GitHub. Synchroniser le dépôt avant de continuer.")
+        require(main == base or (allow_local and git("merge-base", main, base) == main),
+                "Synchroniser main avec GitHub avant de continuer.")
     return bool(tagged)
 
 
@@ -232,7 +277,13 @@ def run(args, work, temp):
         state.clear()
     base = state.get("base") or clean()
     commit = state.get("commit")
-    pushed = check_git(tag, base, commit)
+    # Two consecutive versions can be prepared privately for an upgrade test.
+    # A subsequent publication must still produce exactly the same Git tree.
+    if args.mode == "publish" and state.get("prepared_tree") and not commit:
+        head = clean()
+        require(git("merge-base", base, head) == base, "Historique de la préparation modifié.")
+        base = head
+    pushed = check_git(tag, base, commit, allow_local=args.mode in ("check", "prepare"))
     pending = pushed and state.get("draft_pending", False)
     release = github.preflight(tag, state.get("release_id"), pending)
     with checkout(temp, base) as source:
@@ -260,16 +311,28 @@ def run(args, work, temp):
         set_version(source, work, version, build)
         # Exercise the documentation update before any costly submission.
         docs.update_docs(source, version, build, "0" * 64)
-        docs.sync_wiki(source, wiki)
+        try:
+            docs.sync_wiki(source, wiki)
+        except RuntimeError:
+            # Only replace edited guides if both live pages match the last tag.
+            if not git("tag", "--list", "v" + previous):
+                raise
+            baseline = temp / "baseline"
+            (baseline / "docs").mkdir(parents=True)
+            for name in docs.GUIDES:
+                original = subprocess.check_output(["git", "show", f"refs/tags/v{previous}:docs/{name}"],
+                                                   cwd=ROOT, timeout=30)
+                (baseline / "docs" / name).write_bytes(original)
+            docs.sync_wiki(source, wiki, baseline)
         if args.mode == "check":
-            apple.configure()
+            configure(version)
             print("Accès Apple, certificats, dépôt et guides vérifiés. Aucune soumission.")
             return
 
         dist = work / "dist"
-        save(base=base, build=build, version=version, body=body)
+        save(base=state.get("base", base), build=build, version=version, body=body)
         if "artifacts" not in state:
-            expected = prepare(source, work, version, build, apple.configure())
+            expected = prepare(source, work, version, build, configure(version))
             save(artifacts=expected)
         else:
             expected = state["artifacts"]
@@ -278,6 +341,10 @@ def run(args, work, temp):
             verify(dist, source, version, build)
         docs.update_docs(source, version, build, expected[github.names(version)[1]])
         docs.sync_wiki(source, wiki)
+        git("add", "--", *RELEASE_FILES, cwd=source)
+        tree = git("write-tree", cwd=source)
+        require(state.get("prepared_tree", tree) == tree, "Les sources préparées ne correspondent plus.")
+        save(base=base, prepared_tree=tree)
         if args.mode == "prepare":
             print(f"Paquets contrôlés dans .build/publish/{tag}/dist/. Aucune publication GitHub.")
             return
@@ -293,6 +360,8 @@ def run(args, work, temp):
         github.publish(version, commit, body, dist, state.get("release_id"),
                        lambda value: save(release_id=value, draft_pending=value is None))
         postcheck(source, temp, version, build, expected)
+        if "appcast.xml" in expected:
+            github.verify_latest_feed(version, expected["appcast.xml"])
         update_wiki(wiki, tag)
         print(f"Publication et wiki vérifiés — {github.URL}/releases/tag/{tag}")
 

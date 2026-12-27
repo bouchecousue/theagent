@@ -1,4 +1,5 @@
 """Release documentation tests run on disposable copies of the repository files."""
+import plistlib
 import re
 import shutil
 import sys
@@ -43,6 +44,19 @@ class ReleaseDocsTest(unittest.TestCase):
         sync_wiki(self.root, self.wiki)
         self.assertEqual(self.snapshot(), original)
 
+    def test_update_restriction_is_a_separate_forced_boolean(self):
+        mdm = ROOT / "deploy/mdm"
+        profile = plistlib.loads((mdm / "TheAgent-Disable-Updates.mobileconfig").read_bytes())
+        helper = plistlib.loads((mdm / "TheAgent-Managed-Login-Items.mobileconfig").read_bytes())
+        self.assertEqual(profile["PayloadScope"], "System")
+        self.assertEqual(profile["PayloadType"], "Configuration")
+        payload, = profile["PayloadContent"]
+        self.assertEqual(payload["PayloadType"], "com.apple.ManagedClient.preferences")
+        for key in ("PayloadUUID", "PayloadIdentifier"):
+            self.assertEqual(len({entry[key] for entry in (profile, payload, helper, *helper["PayloadContent"])}), 4)
+        settings = payload["PayloadContent"]["fr.bouchecousue.theagent"]["Forced"]
+        self.assertIs(settings[0]["mcx_preference_settings"]["DisableAppUpdates"], True)
+
     def test_update_only_release_references_and_sync_both_languages(self):
         history = f"\n## Archive\n\nTheAgent {self.version}, build {self.build}, `{self.sha}`.\n"
         for path in self.snapshot():
@@ -62,7 +76,11 @@ class ReleaseDocsTest(unittest.TestCase):
             else:
                 self.assertIn(f"TheAgent {v}, build {build}", doc)
                 self.assertIn(f"pkg=TheAgent-{v}-Jamf.pkg\n", doc)
-                self.assertIn(f"/v{v}/deploy/mdm/", doc)
+                self.assertIn("1.0.11", doc)
+                for profile in ("Managed-Login-Items", "Disable-Updates"):
+                    self.assertIn(f"/v{v}/deploy/mdm/TheAgent-{profile}.mobileconfig)", doc)
+                self.assertIn(f"/download/v{v}/TheAgent-{v}.zip)", doc)
+                self.assertIn(f"{BASE}/releases/latest/download/appcast.xml", doc)
                 self.assertIn(f"/blob/v{v}/Support/PackageScripts/postinstall", doc)
                 self.assertIn(f"/releases/tag/v{v}", doc)
                 self.assertIn(f"`{sha}`", doc)
@@ -80,6 +98,9 @@ class ReleaseDocsTest(unittest.TestCase):
         for name, old, bad in [
             (FILES[1], "/releases/download/", "/missing/"),
             (FILES[2], "pkg=TheAgent-", "pkg=Old-"),
+            (FILES[2], "/TheAgent-Disable-Updates.mobileconfig", "/old.mobileconfig"),
+            (FILES[3], "/latest/download/appcast.xml", "/missing.xml"),
+            (FILES[2], f"/TheAgent-{self.version}.zip", "/old.zip"),
             (FILES[3], self.sha, "0" * 64),
             (FILES[3], f"and `{self.build}`", "and `99999`"),
             (FILES[3], "Before an update,", "Before an update,\nBefore an update,"),
@@ -94,6 +115,35 @@ class ReleaseDocsTest(unittest.TestCase):
                     update_docs(self.root, *TARGET)
                 self.assertEqual(self.snapshot(), before)
                 path.write_text(original)
+
+    def test_first_wiki_sync_requires_the_exact_previous_guides(self):
+        previous = self.root / "previous"
+        shutil.copytree(self.root / "docs", previous / "docs")
+        for name in FILES[2:]:
+            with (self.root / name).open("a") as out:
+                out.write("\nNew editorial content.\n")
+        update_docs(self.root, "1.0.11", 12, "0" * 64)
+        with self.assertRaises(RuntimeError):
+            sync_wiki(self.root, self.wiki)
+        path = self.wiki / "Jamf-Pro-EN.md"
+        page = path.read_text()
+        for edited in (page + "\nManual edits\n", page.replace(self.sha, "ab" * 32)):
+            path.write_text(edited)
+            before = self.snapshot()
+            with self.assertRaises(RuntimeError):
+                sync_wiki(self.root, self.wiki, previous)
+            self.assertEqual(self.snapshot(), before)
+        path.write_text(page)
+        sync_wiki(self.root, self.wiki, previous)
+        sync_wiki(self.root, self.wiki, previous)
+        for version, build in [("1.0.11", 12), ("1.0.12", 13)]:
+            update_docs(self.root, version, build, "cd" * 32)
+            sync_wiki(self.root, self.wiki)
+            for name in FILES[2:]:
+                page = (self.wiki / Path(name).name).read_text()
+                self.assertIn(f"/v{version}/deploy/mdm/TheAgent-Disable-Updates.mobileconfig)", page)
+                self.assertIn(f"/download/v{version}/TheAgent-{version}.zip)", page)
+                self.assertIn("New editorial content.", page)
 
     def test_wiki_manual_change_or_missing_page_prevents_both_writes(self):
         update_docs(self.root, *TARGET)
@@ -130,7 +180,7 @@ class ReleaseDocsTest(unittest.TestCase):
             self.assertIn(f"https://youtu.be/{video}", part)
             self.assertIn(f"{BASE}/wiki/Jamf-Pro{suffix})", part)
             self.assertIn(f"{BASE}/blob/v{version}/docs/{guide}.md", part)
-            for pkg in (f"TheAgent-{version}.pkg", f"TheAgent-{version}-Jamf.pkg"):
+            for pkg in (f"TheAgent-{version}.pkg", f"TheAgent-{version}-Jamf.pkg", f"TheAgent-{version}.zip", "appcast.xml"):
                 self.assertIn(f"{BASE}/releases/download/v{version}/{pkg}", part)
         self.assertIn(f"{BASE}/releases/download/v{version}/SHA256SUMS", en)
 

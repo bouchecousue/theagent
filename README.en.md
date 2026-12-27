@@ -24,6 +24,14 @@ TheAgent checks your Wi-Fi or Ethernet link, router, domain name resolution (DNS
 - **Language** — TheAgent follows your Mac’s language preferences and supports English and French. To override the language for TheAgent, go to System Settings → General → Language & Region → Applications, then quit and reopen the app.
 - **[Offline help](docs/Help.md) from 1.0.8 onwards** — Click **?** in the menu bar panel or choose **Help → TheAgent Help**. Search for “video call”, “Wi-Fi” or “share” to find step-by-step instructions.
 
+## Update TheAgent
+
+On a personal Mac, use the `.pkg` installer the first time you install TheAgent or to upgrade an older version that cannot check for updates yet.
+
+In **Data & Privacy → TheAgent Updates**, click **Check for Updates…**. Daily checks are off by default. If you turn them on, you can also allow updates to install automatically when you quit TheAgent. macOS may require administrator approval.
+
+TheAgent uses Sparkle to check for updates on GitHub over HTTPS without sending your diagnostics. Both the update feed and the downloaded archives are signed.
+
 ## What stays on your Mac
 
 TheAgent keeps up to 90 days of history locally. After 48 hours it retains one reading every 15 minutes outside incidents. You can delete the history in **Data & Privacy**.
@@ -37,6 +45,8 @@ DNS and HTTPS checks use Cloudflare. To identify your provider, TheAgent queries
 ## For IT teams
 
 The [Jamf Pro guide](https://github.com/bouchecousue/theagent/wiki/Jamf-Pro-EN) covers the profile, package, pilot group, checks in a signed-in session and removal. A [copy is included in this repository](docs/Jamf-Pro-EN.md). The [management profile](deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approves the background service for LLDP/CDP Ethernet discovery. Local Network and Location Services permissions remain separate.
+
+To manage updates exclusively through Jamf Pro, enforce the Boolean preference `DisableAppUpdates` with the value `true` in the `fr.bouchecousue.theagent` domain. TheAgent then disables manual and automatic checks and explains that your organization manages updates.
 
 ## Build and contribute
 

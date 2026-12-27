@@ -51,6 +51,9 @@ final class LocalizationTests: XCTestCase {
         }
         let report = try XCTUnwrap(strings["report.body"])
         XCTAssertTrue(report.contains(L10n.text("Mon Internet va mal")))
+        let updates = try XCTUnwrap(strings["updates.body"])
+        XCTAssertTrue(updates.contains(L10n.text("Rechercher des mises à jour…")))
+        XCTAssertTrue(updates.contains(L10n.text("Données et confidentialité")))
     }
 
     func testRecordedDiagnosticsAreTranslatedWhenViewed() {

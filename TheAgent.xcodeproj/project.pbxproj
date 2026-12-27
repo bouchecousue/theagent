@@ -15,21 +15,25 @@
 		2084D9C11A3779D6B5C2F518 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39E4151B7CD7F6DCCF0AABA /* Models.swift */; };
 		25C75F02954BA64609757F16 /* TopologyXPCProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F570CDFBCA937483037321 /* TopologyXPCProtocol.swift */; };
 		3031111034D31D16822DEDA9 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B77E59369A7951DD67896E /* AppModel.swift */; };
+		3940941359E04F58EFE955DC /* UpdatePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EA057CD085C2A25CEC2EB6 /* UpdatePolicyTests.swift */; };
 		3C3CAFD6FE80AC95AC6EC55A /* WiFiScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4018ABD9C1367173F978620C /* WiFiScore.swift */; };
 		41C3A0319E165C43DCE23D79 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24401617CA62D77694BF2857 /* MenuBarPanel.swift */; };
 		4423A820BCBD936FAE58FFDC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 47A28CE3BA8591DBD46AEB39 /* Assets.xcassets */; };
 		450C262530557CD45E053A4E /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C620ADF810C4468FFCCE4496 /* InfoPlist.strings */; };
 		521932DBB2729BCC88B9C486 /* IncidentReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B15D5E8A2A9B80D4178817C /* IncidentReportTests.swift */; };
 		54038D26060ACA5A12042D83 /* TopologyHelperClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 055EBC85CE93B32A2A38601C /* TopologyHelperClient.swift */; };
+		556226280383AA61CC335062 /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 1123637010C54BC1268645FD /* Sparkle-LICENSE.txt */; };
 		56DCC154217D4563BE9D52EB /* GatewayPing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941F4BBACBBE1ED8B0CCD914 /* GatewayPing.swift */; };
 		5A36469632A64233B8AF8B8C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5B860EFA1E6527C0EEF0CE /* SettingsView.swift */; };
 		67F170240E7C087C6366D8AC /* PermissionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB939F961BA8C11C6CE537A9 /* PermissionCoordinator.swift */; };
 		6CD2DB28076E4BD6AB2B8D9C /* DiagnosticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E08EA83FD5A2F1A7F1AB83D4 /* DiagnosticEngine.swift */; };
+		72663637EA9714336D65EC57 /* AppUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566C0AC2533B4D9BD4460ACE /* AppUpdates.swift */; };
 		8008D02FCEF950B905B7BD35 /* SystemCollectors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA7C84DA31C7A31626986FF6 /* SystemCollectors.swift */; };
 		80E8EB8389F6C6EDF6B0287B /* LocalHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263706970303F0B76C48EAEF /* LocalHistoryStore.swift */; };
 		8737FD705ADB2D454EB24780 /* DiagnosticEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49654EDA5E9B244F8BB78A2B /* DiagnosticEngineTests.swift */; };
 		9387845D130FE583AFF4F034 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F0B788E582626F9151554D /* HistoryView.swift */; };
 		9581E17F86D8221F322CA12D /* EnglishJSONExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84A988CA308695555B0BCA35 /* EnglishJSONExportTests.swift */; };
+		97F43262FEA331DE9A338161 /* NetworkCheckKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34222BD3BC03AABADBCDA1BB /* NetworkCheckKit */; };
 		99BC37AA6A2A28C649129F3B /* NetworkIdentityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B483E252A4D70D2E07D4BEF0 /* NetworkIdentityTests.swift */; };
 		9B9D1096D3AF17B0904DBFF8 /* TheAgentLaunchModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65727431C159738FCED7CBB3 /* TheAgentLaunchModeTests.swift */; };
 		9BB6FC3332196A8E8E3F4D04 /* Help.strings in Resources */ = {isa = PBXBuildFile; fileRef = DF9527E8D5E0B4CB2F0E505C /* Help.strings */; };
@@ -45,13 +49,14 @@
 		BF8CF99D6BB0241D2BAD1F46 /* fr.bouchecousue.theagent.topologyd.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = C3AF8C58B695773AE4F099A3 /* fr.bouchecousue.theagent.topologyd.plist */; };
 		C6164040122F0649AE53906A /* LocalHistoryStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEBFFD002D2B8F089527403 /* LocalHistoryStoreTests.swift */; };
 		C9A22B29B6B3FDF502CEEEBA /* ProbeRating.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB72217CD9186B6AA6388CF /* ProbeRating.swift */; };
+		CDADCFCF8CE0FD0219D8782B /* UpdateSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC2C649E24C5698DB2346788 /* UpdateSettingsView.swift */; };
 		D41DA22C341D9C40FC25C204 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B786238FC931AA9386411A3 /* Localizable.strings */; };
 		D9E7CCCF118F9931DDE6BFE3 /* PermissionOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B33A2B4DE6FC2F32E438A40 /* PermissionOnboardingView.swift */; };
 		DB7028F14D23980EB1368703 /* EnglishJSONExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E26DBE0AE20089847BA1566C /* EnglishJSONExport.swift */; };
 		DF98D9850D4AD9C67BBEC39A /* TheAgentHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EDBF69221A7864EDAAA4A28 /* TheAgentHelp.swift */; };
 		E378B82A88B2FA78048AEFC5 /* PermissionCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B1F3EB1662F399F59FAD20 /* PermissionCoordinatorTests.swift */; };
 		E6AA7905AB7EE1E5C0E70554 /* IEEEOUIResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657EEE52D0D081C43333D5A1 /* IEEEOUIResolver.swift */; };
-		ECFEB03C391049E26CC3255D /* NetworkCheckKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34222BD3BC03AABADBCDA1BB /* NetworkCheckKit */; };
+		ECFEB03C391049E26CC3255D /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = C30D97CA253EACF78CF04BC7 /* Sparkle */; };
 		F05B85F98F9DC80ADCDBD4FE /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD3E260811915A31ACBF7DE /* L10n.swift */; };
 		F16514319D2BF1AC741D1384 /* GatewayPingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D35CABF420B36D19292AFD1 /* GatewayPingTests.swift */; };
 		F6F8F203C31C72648CAF6E85 /* Report.strings in Resources */ = {isa = PBXBuildFile; fileRef = F3EEFB870E19D3C844E5520A /* Report.strings */; };
@@ -105,6 +110,7 @@
 		0C328243E4C71B2FBF342AE2 /* TheAgentTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TheAgentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0DEBFFD002D2B8F089527403 /* LocalHistoryStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalHistoryStoreTests.swift; sourceTree = "<group>"; };
 		10EFCF419C97583C4012D1C2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Help.strings; sourceTree = "<group>"; };
+		1123637010C54BC1268645FD /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sparkle-LICENSE.txt"; sourceTree = "<group>"; };
 		1EDBF69221A7864EDAAA4A28 /* TheAgentHelp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheAgentHelp.swift; sourceTree = "<group>"; };
 		2024A3EBE6659CEA8E5DD6A9 /* TheAgentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheAgentApp.swift; sourceTree = "<group>"; };
 		229C97DF7BAB09F1C6CF394C /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
@@ -122,6 +128,7 @@
 		47EB92DBE3DAE56D064F3A72 /* NetworkBaselineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkBaselineTests.swift; sourceTree = "<group>"; };
 		49654EDA5E9B244F8BB78A2B /* DiagnosticEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticEngineTests.swift; sourceTree = "<group>"; };
 		513529F0553C0F76E4034198 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		566C0AC2533B4D9BD4460ACE /* AppUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
 		5C8EB122E31D1DF49711EAF5 /* IncidentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncidentsView.swift; sourceTree = "<group>"; };
 		6525A5642D100A56CC869533 /* NetworkCheckKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NetworkCheckKit; path = Packages/NetworkCheckKit; sourceTree = SOURCE_ROOT; };
 		65727431C159738FCED7CBB3 /* TheAgentLaunchModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheAgentLaunchModeTests.swift; sourceTree = "<group>"; };
@@ -136,6 +143,7 @@
 		84A988CA308695555B0BCA35 /* EnglishJSONExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishJSONExportTests.swift; sourceTree = "<group>"; };
 		898FAB2F9012C05099AFF9CB /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		8AFA2FF8564380436F9DD715 /* PublicInternetObservationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicInternetObservationTests.swift; sourceTree = "<group>"; };
+		92EA057CD085C2A25CEC2EB6 /* UpdatePolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatePolicyTests.swift; sourceTree = "<group>"; };
 		939EC4D32BDAC866F40CDA94 /* MeasurementDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementDetails.swift; sourceTree = "<group>"; };
 		941F4BBACBBE1ED8B0CCD914 /* GatewayPing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GatewayPing.swift; sourceTree = "<group>"; };
 		99A8124B879BD9C18DBF4E6F /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Help.strings; sourceTree = "<group>"; };
@@ -151,6 +159,7 @@
 		D2B1F3EB1662F399F59FAD20 /* PermissionCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionCoordinatorTests.swift; sourceTree = "<group>"; };
 		D52364F82624181BAE19F7F5 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Report.strings; sourceTree = "<group>"; };
 		DAD3E260811915A31ACBF7DE /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		DC2C649E24C5698DB2346788 /* UpdateSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateSettingsView.swift; sourceTree = "<group>"; };
 		DF968E9875B8C1414109A9AB /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		E08EA83FD5A2F1A7F1AB83D4 /* DiagnosticEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticEngine.swift; sourceTree = "<group>"; };
 		E26DBE0AE20089847BA1566C /* EnglishJSONExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnglishJSONExport.swift; sourceTree = "<group>"; };
@@ -163,7 +172,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ECFEB03C391049E26CC3255D /* NetworkCheckKit in Frameworks */,
+				ECFEB03C391049E26CC3255D /* Sparkle in Frameworks */,
+				97F43262FEA331DE9A338161 /* NetworkCheckKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,6 +256,7 @@
 			isa = PBXGroup;
 			children = (
 				375260123FF007AFA328DD77 /* IEEEOUI.tsv */,
+				1123637010C54BC1268645FD /* Sparkle-LICENSE.txt */,
 				DF9527E8D5E0B4CB2F0E505C /* Help.strings */,
 				C620ADF810C4468FFCCE4496 /* InfoPlist.strings */,
 				9B786238FC931AA9386411A3 /* Localizable.strings */,
@@ -287,6 +298,7 @@
 			isa = PBXGroup;
 			children = (
 				C8B77E59369A7951DD67896E /* AppModel.swift */,
+				566C0AC2533B4D9BD4460ACE /* AppUpdates.swift */,
 				2024A3EBE6659CEA8E5DD6A9 /* TheAgentApp.swift */,
 			);
 			path = App;
@@ -304,6 +316,7 @@
 				2B33A2B4DE6FC2F32E438A40 /* PermissionOnboardingView.swift */,
 				9E5B860EFA1E6527C0EEF0CE /* SettingsView.swift */,
 				1EDBF69221A7864EDAAA4A28 /* TheAgentHelp.swift */,
+				DC2C649E24C5698DB2346788 /* UpdateSettingsView.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -322,6 +335,7 @@
 				D2B1F3EB1662F399F59FAD20 /* PermissionCoordinatorTests.swift */,
 				8AFA2FF8564380436F9DD715 /* PublicInternetObservationTests.swift */,
 				65727431C159738FCED7CBB3 /* TheAgentLaunchModeTests.swift */,
+				92EA057CD085C2A25CEC2EB6 /* UpdatePolicyTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -394,6 +408,7 @@
 			);
 			name = TheAgent;
 			packageProductDependencies = (
+				C30D97CA253EACF78CF04BC7 /* Sparkle */,
 				34222BD3BC03AABADBCDA1BB /* NetworkCheckKit */,
 			);
 			productName = TheAgent;
@@ -425,6 +440,7 @@
 			mainGroup = 9FD32D763E6E8AD2C6342795;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				799302B4B8C745ABAA28C6B7 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				7D2B02F83F953E498435B429 /* XCLocalSwiftPackageReference "Packages/NetworkCheckKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -450,6 +466,7 @@
 				450C262530557CD45E053A4E /* InfoPlist.strings in Resources */,
 				D41DA22C341D9C40FC25C204 /* Localizable.strings in Resources */,
 				F6F8F203C31C72648CAF6E85 /* Report.strings in Resources */,
+				556226280383AA61CC335062 /* Sparkle-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -470,6 +487,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3031111034D31D16822DEDA9 /* AppModel.swift in Sources */,
+				72663637EA9714336D65EC57 /* AppUpdates.swift in Sources */,
 				FA787A0ED9E961EDAA830BB3 /* DashboardView.swift in Sources */,
 				F727F4ED4A8669EDC0E00720 /* DesignSystem.swift in Sources */,
 				6CD2DB28076E4BD6AB2B8D9C /* DiagnosticEngine.swift in Sources */,
@@ -496,6 +514,7 @@
 				DF98D9850D4AD9C67BBEC39A /* TheAgentHelp.swift in Sources */,
 				54038D26060ACA5A12042D83 /* TopologyHelperClient.swift in Sources */,
 				25C75F02954BA64609757F16 /* TopologyXPCProtocol.swift in Sources */,
+				CDADCFCF8CE0FD0219D8782B /* UpdateSettingsView.swift in Sources */,
 				3C3CAFD6FE80AC95AC6EC55A /* WiFiScore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -515,6 +534,7 @@
 				E378B82A88B2FA78048AEFC5 /* PermissionCoordinatorTests.swift in Sources */,
 				B823F20447904C3129BB8D85 /* PublicInternetObservationTests.swift in Sources */,
 				9B9D1096D3AF17B0904DBFF8 /* TheAgentLaunchModeTests.swift in Sources */,
+				3940941359E04F58EFE955DC /* UpdatePolicyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -722,6 +742,7 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
 				INFOPLIST_KEY_CFBundleDevelopmentRegion = fr;
 				INFOPLIST_KEY_CFBundleDisplayName = TheAgent;
 				INFOPLIST_KEY_CFBundleLocalizations = (
@@ -775,6 +796,7 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
 				INFOPLIST_KEY_CFBundleDevelopmentRegion = fr;
 				INFOPLIST_KEY_CFBundleDisplayName = TheAgent;
 				INFOPLIST_KEY_CFBundleLocalizations = (
@@ -882,10 +904,26 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		799302B4B8C745ABAA28C6B7 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		34222BD3BC03AABADBCDA1BB /* NetworkCheckKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = NetworkCheckKit;
+		};
+		C30D97CA253EACF78CF04BC7 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 799302B4B8C745ABAA28C6B7 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,7 +1,7 @@
 """Update release references in working copies. No Git or network operations."""
 import re
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 
 BASE = "https://github.com/bouchecousue/theagent"
 GUIDES = ("Jamf-Pro.md", "Jamf-Pro-EN.md")
@@ -56,9 +56,10 @@ def _fields(name, release):
     return {
         "Ce guide concerne " if fr else "This guide covers ": (f"**TheAgent {v}, build {build}**",),
         f"- [{pkg}-Jamf.pkg]": (jamf, f"[{label}]({BASE}/releases/tag/v{v})"),
-        "- [TheAgent-Managed-Login-Items.mobileconfig]": (
-            f"(https://raw.githubusercontent.com/bouchecousue/theagent/v{v}/deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig)",
-        ),
+        **{f"- [{profile}.mobileconfig]": (
+            f"(https://raw.githubusercontent.com/bouchecousue/theagent/v{v}/deploy/mdm/{profile}.mobileconfig)",
+        ) for profile in ("TheAgent-Managed-Login-Items", "TheAgent-Disable-Updates")},
+        "Sparkle ": (f"[{pkg}.zip]({download}.zip)", f"[appcast.xml]({BASE}/releases/latest/download/appcast.xml)"),
         "pkg=TheAgent-": (f"pkg={pkg}-Jamf.pkg",),
         "L’empreinte SHA-256 du paquet Jamf" if fr else "The Jamf package’s SHA-256": (f"`{sha}`",),
         "2. Dans **Computers" if fr else "2. Go to **Computers": (f"**TheAgent {v} — {policy}**",),
@@ -113,23 +114,33 @@ def update_docs(root: Path, version: str, build: int, jamf_sha256: str) -> None:
     _write({path: (text, _update(path, text, current, target)) for path, text in docs.items()})
 
 
-def sync_wiki(root: Path, wiki: Path) -> None:
-    """Only overwrite an exact mirror of the guides with older release fields."""
+def _wiki_page(source, name, other):
+    doc = _read(source / name)
+    relative = f"]({other})"
+    if doc.count(relative) != 1:
+        raise RuntimeError(f"Sélecteur de langue absent ou ambigu dans {name}")
+    return doc.replace(relative, f"]({BASE}/wiki/{Path(other).stem})")
+
+
+def sync_wiki(root: Path, wiki: Path, previous_root: Optional[Path] = None) -> None:
+    """For editorial changes, pass the previous tag's exact docs/ tree as baseline."""
     source = root / "docs"
     target = _current(source / GUIDES[0], _read(source / GUIDES[0]))
     current = _current(wiki / GUIDES[0], _read(wiki / GUIDES[0]))
     changes = {}
+    divergent = []
     for name, other in zip(GUIDES, reversed(GUIDES)):
         path = wiki / name
         original = _read(path)
-        doc = _read(source / name)
-        relative = f"]({other})"
-        if doc.count(relative) != 1:
-            raise RuntimeError(f"Sélecteur de langue absent ou ambigu dans {name}")
-        updated = doc.replace(relative, f"]({BASE}/wiki/{Path(other).stem})")
-        if _update(path, updated, target, current) != original:
-            raise RuntimeError(f"Le wiki diverge du dépôt. Vérifier {name} avant synchronisation.")
+        updated = _wiki_page(source, name, other)
+        expected = _update(path, updated, target, current)
+        if previous_root is not None:
+            expected = _wiki_page(previous_root / "docs", name, other)
+        if original != expected:
+            divergent.append(name)
         changes[path] = original, updated
+    if divergent and any(old != new for old, new in changes.values()):
+        raise RuntimeError(f"Le wiki diverge du dépôt. Vérifier {', '.join(divergent)} avant synchronisation.")
     _write(changes)
 
 
@@ -145,6 +156,7 @@ def notes(version: str, build: int) -> str:
 
 - [Installer TheAgent sur un Mac]({app}.pkg) · [Voir la vidéo](https://youtu.be/Qlpx91kOHbI) · [Lire l’aide]({blob}/docs/Aide.md)
 - [Télécharger le paquet Jamf]({app}-Jamf.pkg) · [Guide Jamf Pro]({BASE}/wiki/Jamf-Pro)
+- [Archive de mise à jour Sparkle]({app}.zip) · [Flux de cette version]({download}/appcast.xml)
 
 Choisissez un seul paquet. Avant une mise à jour, terminez toute capture d’incident en cours et quittez TheAgent.
 
@@ -154,6 +166,7 @@ Choisissez un seul paquet. Avant une mise à jour, terminez toute capture d’in
 
 - [Install TheAgent on one Mac]({app}.pkg) · [Watch the video](https://youtu.be/29pnYYUoj9M) · [Read the help guide]({blob}/docs/Help.md)
 - [Download the Jamf package]({app}-Jamf.pkg) · [Jamf Pro guide]({BASE}/wiki/Jamf-Pro-EN)
+- [Sparkle update archive]({app}.zip) · [Release feed]({download}/appcast.xml)
 
 Choose one package. Before updating, finish any active incident capture and quit TheAgent.
 

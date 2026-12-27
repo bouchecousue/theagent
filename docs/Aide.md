@@ -80,7 +80,7 @@ L’accès au réseau local sert à tester le routeur et à reconnaître les éq
 
 ### Quels services sont contactés ?
 
-Les tests DNS et HTTPS utilisent Cloudflare. Pour identifier l’opérateur, TheAgent interroge Team Cymru à partir de l’adresse IP publique et peut consulter RIPE Database. La recherche du constructeur d’une adresse MAC se fait sur le Mac.
+Les tests DNS et HTTPS utilisent Cloudflare. Pour identifier l’opérateur, TheAgent interroge Team Cymru à partir de l’adresse IP publique et peut consulter RIPE Database. La recherche du constructeur d’une adresse MAC se fait sur le Mac. Pour rechercher une mise à jour, TheAgent contacte GitHub en HTTPS sans envoyer vos diagnostics.
 
 ### Conserver ou supprimer les mesures
 
@@ -113,6 +113,10 @@ TheAgent est un logiciel libre de BoucheCousue. Cette aide reste disponible hors
 ### Changer de langue
 
 TheAgent suit les préférences de langue de macOS et propose le français et l’anglais. Pour modifier la langue de cette application uniquement, ouvrez Réglages Système → Général → Langue et région → Applications. Choisissez TheAgent, puis quittez et relancez l’application.
+
+### Mettre TheAgent à jour
+
+Dans « Données et confidentialité », cliquez sur « Rechercher des mises à jour… ». La recherche quotidienne est désactivée par défaut. Si vous l’activez, vous pouvez aussi choisir d’installer les mises à jour en quittant TheAgent. macOS peut demander l’accord d’un administrateur. Si votre organisation gère les mises à jour, un message remplace ces options.
 
 ### Signaler un problème dans l’application
 

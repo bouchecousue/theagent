@@ -1,9 +1,10 @@
-"""GitHub release transport. Only the four explicitly named files may leave dist/."""
+"""GitHub release transport. Only the version-specific allowlist may leave dist/."""
 
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import time
@@ -13,7 +14,12 @@ URL = "https://github.com/" + REPO
 
 
 def names(version):
-    return [f"TheAgent-{version}.pkg", f"TheAgent-{version}-Jamf.pkg", "LICENSE", "SHA256SUMS"]
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise RuntimeError("Version de publication invalide.")
+    files = [f"TheAgent-{version}.pkg", f"TheAgent-{version}-Jamf.pkg", "LICENSE", "SHA256SUMS"]
+    if tuple(map(int, version.split("."))) >= (1, 0, 11):
+        files.extend([f"TheAgent-{version}.zip", "appcast.xml"])
+    return files
 
 
 def sha(path):
@@ -131,31 +137,52 @@ def publish(version, commit, body, dist, release_id, remember):
         raise RuntimeError("GitHub ne confirme pas la publication comme dernière version.")
 
 
-def download(version, folder, expected=None):
+def _public_get(url, path, *, expected_sha=None):
     """Use public links without cookies, token or gh credentials."""
+    for delay in (0, 2, 5, 10, 20):
+        if delay:
+            time.sleep(delay)
+        # GitHub's latest redirect can still point to the previous (validly
+        # signed) feed. Bypass that cached redirect only when retrying latest.
+        target = url
+        if expected_sha is not None and delay:
+            target += f"?refresh={time.time_ns()}"
+        p = subprocess.run(["curl", "-q", "--fail", "--silent", "--location", "--proto", "=https",
+                            "--retry", "3", "--max-time", "120", "--output", str(path), target],
+                           timeout=520, capture_output=True)
+        if p.returncode == 0:
+            if expected_sha is None or sha(path) == expected_sha:
+                return
+        elif p.returncode != 22 and expected_sha is None:
+            break  # Only retry HTTP errors on immutable tag URLs.
+    if expected_sha is not None:
+        raise RuntimeError("Le flux public latest ne confirme pas l’appcast de la version publiée.")
+    raise RuntimeError(f"Téléchargement public impossible pour {path.name}.")
+
+
+def verify_latest_feed(version, expected_sha):
+    """Compare the public Sparkle URL with the verified bytes of this tag."""
+    if "appcast.xml" not in names(version):
+        return
+    if not isinstance(expected_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", expected_sha):
+        raise RuntimeError("Empreinte de référence de l’appcast invalide.")
+    with tempfile.TemporaryDirectory() as tmp:
+        _public_get(f"{URL}/releases/latest/download/appcast.xml", Path(tmp) / "appcast.xml",
+                    expected_sha=expected_sha)
+
+
+def download(version, folder, expected=None):
+    files = names(version)
     tag = "v" + version
-
-    def get(url, path):
-        for delay in (0, 2, 5, 10):
-            if delay:
-                time.sleep(delay)
-            p = subprocess.run(["curl", "-q", "--fail", "--silent", "--location", "--proto", "=https",
-                                "--retry", "3", "--max-time", "120", "--output", str(path), url],
-                               timeout=520, capture_output=True)
-            if p.returncode != 22:  # Public URLs can return 404 just after publication.
-                break
-        if p.returncode:
-            raise RuntimeError(f"Téléchargement public impossible pour {path.name}.")
-
     with tempfile.TemporaryDirectory() as tmp:
         meta = Path(tmp) / "release.json"
-        get(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}", meta)
+        _public_get(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}", meta)
         obj = json.loads(meta.read_bytes())
     if obj["tag_name"] != tag or obj["draft"] or obj["prerelease"]:
         raise RuntimeError(f"{tag} indisponible en version publique.")
-    for name in names(version):
-        get(f"{URL}/releases/download/{tag}/{name}", folder / name)
-    actual = {name: sha(folder / name) for name in names(version)}
+    for name in files:
+        _public_get(f"{URL}/releases/download/{tag}/{name}", folder / name)
+    actual = {name: sha(folder / name) for name in files}
     compare(obj, actual)
     if expected is not None and actual != expected:
         raise RuntimeError("Les fichiers téléchargés diffèrent des originaux validés.")
