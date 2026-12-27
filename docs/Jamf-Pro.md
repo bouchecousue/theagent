@@ -2,26 +2,26 @@
 
 **Français** · [English](Jamf-Pro-EN.md)
 
-Ce guide concerne **TheAgent 1.0.8, build 9**, sur les Mac Intel et Apple Silicon sous macOS 14 ou version ultérieure. Commencez par un petit groupe de Mac inscrits à Jamf Pro, avec un poste en Wi-Fi et, si possible, un poste relié en Ethernet.
+Ce guide concerne **TheAgent 1.0.9, build 10**, sur les Mac Intel et Apple Silicon sous macOS 14 ou version ultérieure. Commencez par un petit groupe de Mac inscrits à Jamf Pro, avec un poste en Wi-Fi et, si possible, un poste relié en Ethernet.
 
 **Le test décisif** consiste à retrouver dans TheAgent les mesures prises avant et après un clic sur « Mon Internet va mal ». Même si la règle Jamf signale une installation réussie, vérifiez le démarrage des mesures dans la session de la personne.
 
 ## 1. Télécharger et contrôler les fichiers
 
-- [TheAgent-1.0.8-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.8/TheAgent-1.0.8-Jamf.pkg) installe l’application dans `/Applications`. L’autre paquet de la [version 1.0.8](https://github.com/bouchecousue/theagent/releases/tag/v1.0.8) est l’installateur graphique.
-- [TheAgent-Managed-Login-Items.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.8/deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approuve le service de découverte Ethernet LLDP/CDP. Ce service aide à identifier le commutateur et le port auxquels le Mac est raccordé.
+- [TheAgent-1.0.9-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.9/TheAgent-1.0.9-Jamf.pkg) installe l’application dans `/Applications`. L’autre paquet de la [version 1.0.9](https://github.com/bouchecousue/theagent/releases/tag/v1.0.9) est l’installateur graphique.
+- [TheAgent-Managed-Login-Items.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.9/deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approuve le service de découverte Ethernet LLDP/CDP. Ce service aide à identifier le commutateur et le port auxquels le Mac est raccordé.
 
 Depuis le dossier des téléchargements, vérifiez les deux fichiers avant de les importer.
 
 ```sh
-pkg=TheAgent-1.0.8-Jamf.pkg
+pkg=TheAgent-1.0.9-Jamf.pkg
 shasum -a 256 "$pkg"
 pkgutil --check-signature "$pkg"
 spctl --assess --type install --verbose=4 "$pkg"
 plutil -lint TheAgent-Managed-Login-Items.mobileconfig
 ```
 
-L’empreinte SHA-256 du paquet Jamf doit être `504fe28aebe9f2b59625a23f47895ae8530df9a63f7d42a6a14b0c4fcce9d8d0`. Vérifiez la signature **Developer ID Installer** de l’équipe `KG594VW54K`, l’acceptation par Gatekeeper et la validité du profil. En cas d’écart, suspendez l’import.
+L’empreinte SHA-256 du paquet Jamf doit être `58509a257d311f6fb838c49a00a6294c3794f3003f38d3d747d76da59bb915a6`. Vérifiez la signature **Developer ID Installer** de l’équipe `KG594VW54K`, l’acceptation par Gatekeeper et la validité du profil. En cas d’écart, suspendez l’import.
 
 ## 2. Déployer le profil sur le groupe pilote
 
@@ -44,14 +44,14 @@ Le profil n’installe pas l’application. Il ne donne accès ni au réseau loc
 ## 3. Installer le paquet
 
 1. Si le point de distribution principal est dans le cloud, utilisez **Settings → Computer management → Packages → New** et ajoutez le paquet Jamf. Pour un point de distribution local, utilisez la méthode de transfert de votre infrastructure. Vérifiez que le fichier est disponible sur le point desservant les Mac pilotes. [Importer un paquet dans Jamf Pro](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Uploading_a_Package_to_Jamf_Pro).
-2. Dans **Computers → Policies → New**, créez une règle nommée **TheAgent 1.0.8 — Pilote**. Choisissez **Recurring Check-in** et la fréquence **Once per computer**.
+2. Dans **Computers → Policies → New**, créez une règle nommée **TheAgent 1.0.9 — Pilote**. Choisissez **Recurring Check-in** et la fréquence **Once per computer**.
 3. Dans **Packages**, ajoutez le paquet et choisissez **Install**. Dans **Maintenance**, cochez **Update Inventory**. Limitez **Scope** aux Mac pilotes ayant reçu le profil, puis enregistrez. [Déployer un paquet avec Jamf Pro](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Package_Deployment).
 
-En cas de mise à jour, demandez aux personnes de terminer les captures en cours. Le [script de fin d’installation](https://github.com/bouchecousue/theagent/blob/v1.0.8/Support/PackageScripts/postinstall) ferme la copie active de TheAgent pour l’utilisateur connecté, tente de réenregistrer le service et relance l’application dans la barre des menus. Si aucune session graphique n’est ouverte, le script se termine sans lancer TheAgent. Demandez à la personne de l’ouvrir à sa prochaine connexion. Le paquet peut s’installer avec succès même si le lancement échoue.
+En cas de mise à jour, demandez aux personnes de terminer les captures en cours. Le [script de fin d’installation](https://github.com/bouchecousue/theagent/blob/v1.0.9/Support/PackageScripts/postinstall) ferme la copie active de TheAgent pour l’utilisateur connecté, tente de réenregistrer le service et relance l’application dans la barre des menus. Si aucune session graphique n’est ouverte, le script se termine sans lancer TheAgent. Demandez à la personne de l’ouvrir à sa prochaine connexion. Le paquet peut s’installer avec succès même si le lancement échoue.
 
 ## 4. Vérifier le résultat sur le Mac
 
-Contrôlez le reçu, la version de l’application et sa signature. Pour ce paquet, attendez-vous à lire `1.0.8` puis `9` en sortie des deux commandes `plutil`.
+Contrôlez le reçu, la version de l’application et sa signature. Pour ce paquet, attendez-vous à lire `1.0.9` puis `10` en sortie des deux commandes `plutil`.
 
 ```sh
 app=/Applications/TheAgent.app
