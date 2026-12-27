@@ -20,7 +20,7 @@ TheAgent checks your Wi-Fi or Ethernet link, router, domain name resolution (DNS
 
 ## Install and get help
 
-- **macOS 14 or later** on Intel and Apple silicon Macs. Open the [latest release](https://github.com/bouchecousue/theagent/releases/latest), download [TheAgent-1.0.11.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11.pkg) and open it. The [TheAgent-1.0.11-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11-Jamf.pkg) package is for managed installations.
+- **macOS 14 or later** on Intel and Apple silicon Macs. Open the [latest release](https://github.com/bouchecousue/theagent/releases/latest), download [TheAgent-1.0.12.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.12/TheAgent-1.0.12.pkg) and open it. The [TheAgent-1.0.12-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.12/TheAgent-1.0.12-Jamf.pkg) package is for managed installations.
 - **Language** — TheAgent follows your Mac’s language preferences and supports English and French. To override the language for TheAgent, go to System Settings → General → Language & Region → Applications, then quit and reopen the app.
 - **[Offline help](docs/Help.md) from 1.0.8 onwards** — Click **?** in the menu bar panel or choose **Help → TheAgent Help**. Search for “video call”, “Wi-Fi” or “share” to find step-by-step instructions.
 

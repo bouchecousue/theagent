@@ -2,22 +2,22 @@
 
 [Français](Jamf-Pro.md) · **English**
 
-This guide covers **TheAgent 1.0.11, build 12**, on Intel and Apple silicon Macs running macOS 14 or later. Start with a small pilot group enrolled in Jamf Pro. Include a Mac on Wi-Fi and, if possible, one connected over Ethernet.
+This guide covers **TheAgent 1.0.12, build 13**, on Intel and Apple silicon Macs running macOS 14 or later. Start with a small pilot group enrolled in Jamf Pro. Include a Mac on Wi-Fi and, if possible, one connected over Ethernet.
 
 **What to check on each pilot Mac** — Open an incident and look for network readings taken before and after the user clicked **My Internet Is Acting Up**. Even when Jamf reports a successful installation, check that TheAgent is taking readings in the user’s session.
 
 ## 1. Download and check the files
 
-- [TheAgent-1.0.11-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11-Jamf.pkg) installs the app in `/Applications`. The other package on the [1.0.11 release page](https://github.com/bouchecousue/theagent/releases/tag/v1.0.11) is the graphical installer.
-- [TheAgent-Managed-Login-Items.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.11/deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approves the background service that listens for LLDP/CDP announcements over Ethernet. These announcements can identify the switch and port connected to the Mac.
-- [TheAgent-Disable-Updates.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.11/deploy/mdm/TheAgent-Disable-Updates.mobileconfig) is optional. Deploy this separate profile to keep updates under Jamf Pro control.
+- [TheAgent-1.0.12-Jamf.pkg](https://github.com/bouchecousue/theagent/releases/download/v1.0.12/TheAgent-1.0.12-Jamf.pkg) installs the app in `/Applications`. The other package on the [1.0.12 release page](https://github.com/bouchecousue/theagent/releases/tag/v1.0.12) is the graphical installer.
+- [TheAgent-Managed-Login-Items.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.12/deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig) approves the background service that listens for LLDP/CDP announcements over Ethernet. These announcements can identify the switch and port connected to the Mac.
+- [TheAgent-Disable-Updates.mobileconfig](https://raw.githubusercontent.com/bouchecousue/theagent/v1.0.12/deploy/mdm/TheAgent-Disable-Updates.mobileconfig) is optional. Deploy this separate profile to keep updates under Jamf Pro control.
 
-Sparkle uses the [appcast.xml](https://github.com/bouchecousue/theagent/releases/latest/download/appcast.xml) feed and an app archive ([TheAgent-1.0.11.zip](https://github.com/bouchecousue/theagent/releases/download/v1.0.11/TheAgent-1.0.11.zip) for this release). Use the same Jamf package with or without the update restriction. The ZIP and feed are for in-app updates only.
+Sparkle uses the [appcast.xml](https://github.com/bouchecousue/theagent/releases/latest/download/appcast.xml) feed and an app archive ([TheAgent-1.0.12.zip](https://github.com/bouchecousue/theagent/releases/download/v1.0.12/TheAgent-1.0.12.zip) for this release). Use the same Jamf package with or without the update restriction. The ZIP and feed are for in-app updates only.
 
 Check the files in the download folder before importing them. Run the last command only if you use the optional profile.
 
 ```sh
-pkg=TheAgent-1.0.11-Jamf.pkg
+pkg=TheAgent-1.0.12-Jamf.pkg
 shasum -a 256 "$pkg"
 pkgutil --check-signature "$pkg"
 spctl --assess --type install --verbose=4 "$pkg"
@@ -25,7 +25,7 @@ plutil -lint TheAgent-Managed-Login-Items.mobileconfig
 plutil -lint TheAgent-Disable-Updates.mobileconfig
 ```
 
-The Jamf package’s SHA-256 checksum should be `01bbbf23aef6e190fdf7a727397c4e116ee0baa2822b89f2dd80c882e5a21c97`. Check for a **Developer ID Installer** signature from team `KG594VW54K`, Gatekeeper acceptance and valid XML for each profile. Stop the import if any check fails.
+The Jamf package’s SHA-256 checksum should be `13e74e33e109ede03da75fb28f8eb35fecb8ce6bc2f966ded28695c9ab1aa584`. Check for a **Developer ID Installer** signature from team `KG594VW54K`, Gatekeeper acceptance and valid XML for each profile. Stop the import if any check fails.
 
 ## 2. Deploy profiles to the pilot group
 
@@ -56,14 +56,14 @@ The profile does not install TheAgent, grant Local Network or Location access, o
 ## 3. Install the package
 
 1. If your principal distribution point is in the cloud, go to **Settings → Computer management → Packages → New** and upload the Jamf package. For a local distribution point, use your existing package transfer process. Check that the file is available on the distribution point serving the pilot Macs. [Uploading a package to Jamf Pro](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Uploading_a_Package_to_Jamf_Pro).
-2. Go to **Computers → Policies → New**. Name the policy **TheAgent 1.0.11 — Pilot**, set the trigger to **Recurring Check-in** and the execution frequency to **Once per computer**.
+2. Go to **Computers → Policies → New**. Name the policy **TheAgent 1.0.12 — Pilot**, set the trigger to **Recurring Check-in** and the execution frequency to **Once per computer**.
 3. In **Packages**, add the package and select **Install**. In **Maintenance**, select **Update Inventory**. Limit **Scope** to the pilot Macs that have received the selected profiles and save. [Package deployment in Jamf Pro](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Package_Deployment).
 
-Before an update, ask users to finish any active incident captures. The [postinstall script](https://github.com/bouchecousue/theagent/blob/v1.0.11/Support/PackageScripts/postinstall) closes the current user’s running copy of TheAgent, attempts to register the helper again and launches the app in the menu bar. If nobody is signed in, the script exits without launching the app. Ask the user to open TheAgent at their next login. Installation can succeed even if the app fails to launch.
+Before an update, ask users to finish any active incident captures. The [postinstall script](https://github.com/bouchecousue/theagent/blob/v1.0.12/Support/PackageScripts/postinstall) closes the current user’s running copy of TheAgent, attempts to register the helper again and launches the app in the menu bar. If nobody is signed in, the script exits without launching the app. Ask the user to open TheAgent at their next login. Installation can succeed even if the app fails to launch.
 
 ## 4. Verify each Mac
 
-Check the package receipt, app version and signature. The two `plutil` commands should return `1.0.11` and `12`, respectively.
+Check the package receipt, app version and signature. The two `plutil` commands should return `1.0.12` and `13`, respectively.
 
 ```sh
 app=/Applications/TheAgent.app
