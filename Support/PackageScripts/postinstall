@@ -1,0 +1,40 @@
+#!/bin/zsh
+set -u
+
+# The installer runs as root. Launch the app in the currently logged-in
+# user's GUI bootstrap instead of attaching it to the installer process.
+# If no user is logged in (common for a device-only Jamf policy), installation
+# still succeeds and the app can be started by the next login policy.
+app_path="/Applications/TheAgent.app"
+console_user="$(/usr/bin/stat -f '%Su' /dev/console 2>/dev/null || true)"
+
+if [[ ! -d "${app_path}" ]]; then
+    exit 0
+fi
+
+if [[ -z "${console_user}" || "${console_user}" == "root" || "${console_user}" == "loginwindow" ]]; then
+    exit 0
+fi
+
+console_uid="$(/usr/bin/id -u "${console_user}" 2>/dev/null || true)"
+if [[ -z "${console_uid}" || ! "${console_uid}" == <-> ]]; then
+    exit 0
+fi
+
+# Stop any already-running copy before registration. Without this, Launch
+# Services can reuse an ad hoc development copy with the same bundle ID even
+# when `open` receives the exact /Applications path.
+/usr/bin/pkill -u "${console_uid}" -x TheAgent >/dev/null 2>&1 || true
+for _ in {1..30}; do
+    /usr/bin/pgrep -u "${console_uid}" -x TheAgent >/dev/null 2>&1 || break
+    /bin/sleep 0.1
+done
+
+# --background is interpreted by TheAgentAppDelegate. Pass the exact bundle
+# path and force a new instance so Launch Services cannot reuse another
+# registered development/archive copy. A failure here must never turn a
+# successful package install into a failed install; Jamf can launch the app at
+# the next user login instead.
+/bin/launchctl asuser "${console_uid}" "${app_path}/Contents/MacOS/TheAgent" --reregister-helper >/dev/null 2>&1 || true
+/bin/launchctl asuser "${console_uid}" /usr/bin/open -n -g "${app_path}" --args --background >/dev/null 2>&1 || true
+exit 0
