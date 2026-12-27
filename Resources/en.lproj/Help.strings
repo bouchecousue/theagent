@@ -1,0 +1,71 @@
+"title" = "TheAgent Help";
+"search" = "Search Help";
+"topics" = "Help topics";
+
+"start.title" = "Getting started";
+"start.intro" = "TheAgent regularly checks your Mac’s connection. If a video call freezes, you can review the readings from that moment, even after the connection recovers.";
+"launch.title" = "1. Open TheAgent";
+"launch.body" = "Launch TheAgent from Applications. If its icon is already in the menu bar, click it and choose “Open TheAgent”.";
+"setup.title" = "2. Finish setup";
+"setup.body" = "macOS may ask for Local Network access, then Location access to identify your Wi-Fi network. You can choose “Not Now” and revisit these permissions in Data & Privacy.";
+"monitor.title" = "3. Leave the app running";
+"monitor.body" = "After setup, TheAgent takes a reading about every 30 seconds. You can close the window and keep the menu bar icon active. Quitting the app stops monitoring.";
+
+"call.title" = "A video call freezes";
+"call.intro" = "Flag the problem as soon as it happens. TheAgent saves network readings without recording audio or video from your call.";
+"report.title" = "When the connection drops";
+"report.body" = "Click TheAgent’s icon in the menu bar and choose “My Internet Is Acting Up”. The app gathers available readings from the previous 5 minutes and keeps taking readings for about 2 more minutes. Choose “Stop Incident Capture” to finish sooner.";
+"check.title" = "When the call resumes";
+"check.body" = "Open Incidents and select the time you flagged the issue. Check readings close to the interruption. The conclusion reflects conditions at the end of the capture, when your connection may already have recovered.";
+"compare.title" = "If Wi-Fi is the likely cause";
+"compare.body" = "If the signal is weak and the router repeatedly responds slowly, move closer to the access point or try an Ethernet cable. Click Refresh, then compare the readings in Timeline.";
+
+"diagnosis.title" = "Read the diagnosis";
+"diagnosis.intro" = "Overview shows the most recent reading from this Mac. Check the likely cause and the supporting observations before changing any settings.";
+"score.title" = "What does the score out of 100 mean?";
+"score.body" = "A higher score means better results in these tests. “Reading awaiting confirmation” means that a change needs another check. Wait for the next reading or click Refresh. A dash may mean there isn’t enough data.";
+"local.title" = "Wi-Fi and local network";
+"local.body" = "Wi-Fi signal strength helps you assess the wireless link. Gateway response time measures the round trip from your Mac to your router in milliseconds. If it differs sharply from the usual readings, measure again.";
+"remote.title" = "DNS and Internet";
+"remote.body" = "DNS translates a website name into an IP address. The HTTPS test connects to a destination on the internet. If the router responds quickly and only DNS fails, mention this to your support team.";
+"limits.title" = "What if everything looks normal?";
+"limits.body" = "A short interruption can fall between readings. The video call service may also have an issue the tests can’t detect. Note which service you used and when the call froze.";
+
+"share.title" = "Review and share";
+"share.intro" = "When asking for help, share just the relevant incident. You choose who receives it.";
+"timeline.title" = "Find a slowdown";
+"timeline.body" = "In Timeline, find the network and time of the issue. Compare the readings before and after it. You may still find useful readings even if you forgot to flag the issue.";
+"record.title" = "Prepare an incident";
+"record.body" = "Open Incidents and choose a report. Wait for the capture to end or stop it, then click “Share…”. You can save the JSON file to review its contents.";
+"send.title" = "Before sending the file";
+"send.body" = "The file may include IP and MAC addresses, the Wi-Fi network name and equipment identifiers. Send it privately to your support team. Choosing Export… in Data & Privacy includes your entire history.";
+
+"privacy.title" = "Privacy and access";
+"privacy.intro" = "Your history stays on your Mac. Open Data & Privacy to review permissions and the services used for network tests.";
+"permissions.title" = "Why are these permissions needed?";
+"permissions.body" = "Local Network access lets the app test your router and identify nearby equipment. macOS requires Location access to reveal the Wi-Fi network name and access point address. TheAgent does not record your location.";
+"connections.title" = "Which services does the app contact?";
+"connections.body" = "DNS and HTTPS tests use Cloudflare. To identify your provider, TheAgent queries Team Cymru using your public IP address and may consult RIPE Database. MAC address vendor lookups run on your Mac.";
+"history.title" = "Keep or delete readings";
+"history.body" = "History covers up to 90 days. After 48 hours, TheAgent keeps one reading per 15-minute interval outside incidents. Choosing Delete History… removes local readings and incidents after confirmation. Files you previously exported remain separate.";
+
+"fix.title" = "Troubleshooting";
+"fix.intro" = "First check the time of the latest reading. Missing information can depend on the permissions you granted or the network you’re using.";
+"noData.title" = "No readings appear";
+"noData.body" = "Open the main window and finish setup. Check your Wi-Fi connection or cable, then click Refresh. In Data & Privacy, also check Local Network access.";
+"noWiFi.title" = "The Wi-Fi name is hidden";
+"noWiFi.body" = "Check that your Mac is using Wi-Fi. Request Location access in Data & Privacy. If you previously denied permission, open Location Services in macOS, allow TheAgent if you wish, then return to the app.";
+"noPing.title" = "The gateway doesn’t respond but the internet works";
+"noPing.body" = "Some routers ignore test requests called pings. If the HTTPS test succeeds, ask your support team whether this filtering is expected.";
+"ethernet.title" = "No Ethernet equipment found";
+"ethernet.body" = "LLDP/CDP discovery requires an Ethernet connection, an approved background service and equipment that announces its presence. Check the service status in Data & Privacy. On a managed Mac, contact your IT team.";
+
+"more.title" = "Language and links";
+"more.intro" = "TheAgent is free and open source software from BoucheCousue. This guide is available offline. The links below require an internet connection.";
+"language.title" = "Change the language";
+"language.body" = "TheAgent follows your macOS language preferences and supports English and French. To change only the app’s language, open System Settings → General → Language & Region → Applications. Choose TheAgent, then quit and reopen the app.";
+"contribute.title" = "Report an app issue";
+"contribute.body" = "On GitHub, include your macOS and TheAgent versions, the steps you took and what happened. Keep network exports and screenshots containing personal information out of public discussions.";
+"github" = "View the project on GitHub";
+"release" = "Download the latest version";
+"jamf" = "Deploy with Jamf Pro";
