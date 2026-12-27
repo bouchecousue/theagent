@@ -31,6 +31,7 @@ final class AppModel: ObservableObject {
     private var incidentTask: Task<Void, Never>?
     private var topologyTask: Task<Void, Never>?
     private var hasStartedMonitoring = false
+    private var needsWiFiRefresh = false
 
     let sampleInterval: TimeInterval = 30
 
@@ -42,6 +43,10 @@ final class AppModel: ObservableObject {
         self.store = store
         self.coordinator = coordinator
         self.engine = engine
+        permissions.onLocationAccessChanged = { [weak self] in
+            guard let self, self.hasStartedMonitoring else { return }
+            self.refreshWiFi()
+        }
         Task { await loadArchive() }
     }
 
@@ -51,7 +56,14 @@ final class AppModel: ObservableObject {
     func collectNow() async {
         guard !isCollecting else { return }
         isCollecting = true
-        defer { isCollecting = false }
+        defer {
+            isCollecting = false
+            // A permission change may have arrived after we read CoreWLAN.
+            if needsWiFiRefresh {
+                needsWiFiRefresh = false
+                refreshWiFi()
+            }
+        }
         let wifi = WiFiReader.current()
         let snapshot = await coordinator.collect(wifi: wifi, neighbors: topologyNeighbors)
         do {
@@ -125,9 +137,22 @@ final class AppModel: ObservableObject {
         }
     }
 
+    private func refreshWiFi() {
+        if isCollecting {
+            needsWiFiRefresh = true
+        } else {
+            Task { await collectNow() }
+        }
+    }
+
+    func refreshPermissions() {
+        permissions.refreshLocationAuthorization()
+        topologyHelper.refresh()
+    }
+
     func requestWiFiIdentityPermission() async {
+        // A grant triggers onLocationAccessChanged, including after a timeout.
         _ = await permissions.requestLocationAccess()
-        await collectNow()
     }
 
     func requestLocalNetworkPermission() async {

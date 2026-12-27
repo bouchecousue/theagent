@@ -11,9 +11,16 @@ protocol LocationAuthorizationManaging: AnyObject {
 
 extension CLLocationManager: LocationAuthorizationManaging { }
 
+enum LocationAccessAction {
+    case request, openSettings, refresh
+}
+
 @MainActor
 final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     @Published private(set) var locationAuthorization: CLAuthorizationStatus
+    @Published private(set) var isRequestingLocation = false
+    @Published private(set) var locationRequestTimedOut = false
+    var onLocationAccessChanged: (() -> Void)?
     @Published private(set) var localNetworkRequestState: LocalNetworkRequestState
 
     private let locationManager: any LocationAuthorizationManaging
@@ -37,6 +44,29 @@ final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency C
         ) ?? .notRequested
         super.init()
         manager.delegate = self
+    }
+
+    var locationAction: LocationAccessAction {
+        switch locationAuthorization {
+        case .notDetermined: .request
+        case .denied, .restricted: .openSettings
+        case .authorizedAlways, .authorizedWhenInUse: .refresh
+        @unknown default: .openSettings
+        }
+    }
+
+    var locationGuidance: String? {
+        if locationRequestTimedOut {
+            return L10n.text("macOS n’a pas répondu. Vérifiez le service de localisation dans Réglages Système, puis réessayez.")
+        }
+        switch locationAuthorization {
+        case .denied:
+            return L10n.text("Dans Réglages Système → Confidentialité et sécurité → Service de localisation, activez le service et autorisez TheAgent.")
+        case .restricted:
+            return L10n.text("Une restriction empêche l’accès à la localisation. Vérifiez les restrictions du Mac avec son administrateur.")
+        default:
+            return nil
+        }
     }
 
     var locationStatusLabel: String {
@@ -73,12 +103,19 @@ final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency C
         return state
     }
 
+    func refreshLocationAuthorization() {
+        completeLocationRequest(with: locationManager.authorizationStatus)
+    }
+
     func requestLocationAccess() async -> CLAuthorizationStatus {
-        guard locationAuthorization == .notDetermined else { return locationAuthorization }
+        refreshLocationAuthorization()
+        guard !Task.isCancelled, locationAction == .request else { return locationAuthorization }
         guard locationRequest == nil else { return locationAuthorization }
         let requestID = UUID()
         return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
+                locationRequestTimedOut = false
+                isRequestingLocation = true
                 locationRequest = PendingLocationRequest(
                     id: requestID,
                     continuation: continuation
@@ -90,10 +127,10 @@ final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency C
                     } catch {
                         return
                     }
-                    finishLocationRequest(
-                        id: requestID,
-                        status: locationManager.authorizationStatus
-                    )
+                    guard locationRequest?.id == requestID else { return }
+                    let status = locationManager.authorizationStatus
+                    locationRequestTimedOut = status == .notDetermined
+                    finishLocationRequest(id: requestID, status: status)
                 }
                 locationManager.requestWhenInUseAuthorization()
             }
@@ -113,10 +150,20 @@ final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency C
     }
 
     private func completeLocationRequest(with status: CLAuthorizationStatus) {
-        locationAuthorization = status
-        guard locationAuthorization != .notDetermined else { return }
+        updateLocationAuthorization(status)
+        guard status != .notDetermined else { return }
         guard let request = locationRequest else { return }
         finishLocationRequest(id: request.id, status: status)
+    }
+
+    private func updateLocationAuthorization(_ status: CLAuthorizationStatus) {
+        guard status != locationAuthorization else { return }
+        let wasAuthorized = locationAction == .refresh
+        locationAuthorization = status
+        locationRequestTimedOut = false
+        if wasAuthorized != (locationAction == .refresh) {
+            onLocationAccessChanged?()
+        }
     }
 
     private func finishLocationRequest(id: UUID, status: CLAuthorizationStatus) {
@@ -124,7 +171,8 @@ final class PermissionCoordinator: NSObject, ObservableObject, @preconcurrency C
         locationRequest = nil
         locationTimeoutTask?.cancel()
         locationTimeoutTask = nil
-        locationAuthorization = status
+        isRequestingLocation = false
+        updateLocationAuthorization(status)
         request.continuation.resume(returning: status)
     }
 

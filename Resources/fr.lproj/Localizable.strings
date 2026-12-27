@@ -182,3 +182,10 @@
 "Connexion HTTPS IPv4 impossible" = "Connexion HTTPS IPv4 impossible";
 "Test HTTPS IPv4 non concluant" = "Test HTTPS IPv4 non concluant";
 "HTTPS IPv4" = "HTTPS IPv4";
+"En attente de la réponse de macOS…" = "En attente de la réponse de macOS…";
+"Accès autorisé. Le nom ou l’adresse du point d’accès Wi‑Fi reste indisponible." = "Accès autorisé. Le nom ou l’adresse du point d’accès Wi‑Fi reste indisponible.";
+"Actualiser le Wi‑Fi" = "Actualiser le Wi‑Fi";
+"Ouvrir les réglages de localisation" = "Ouvrir les réglages de localisation";
+"macOS n’a pas répondu. Vérifiez le service de localisation dans Réglages Système, puis réessayez." = "macOS n’a pas répondu. Vérifiez le service de localisation dans Réglages Système, puis réessayez.";
+"Dans Réglages Système → Confidentialité et sécurité → Service de localisation, activez le service et autorisez TheAgent." = "Dans Réglages Système → Confidentialité et sécurité → Service de localisation, activez le service et autorisez TheAgent.";
+"Une restriction empêche l’accès à la localisation. Vérifiez les restrictions du Mac avec son administrateur." = "Une restriction empêche l’accès à la localisation. Vérifiez les restrictions du Mac avec son administrateur.";

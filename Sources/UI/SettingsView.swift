@@ -89,13 +89,61 @@ private struct PermissionSettingsSection: View {
                 Button("Demander l’accès au réseau local") {
                     Task { await model.requestLocalNetworkPermission() }
                 }
-                Button("Demander la localisation") {
-                    Task { await model.requestWiFiIdentityPermission() }
-                }
                 Spacer()
             }
+            WiFiPermissionControls(permissions: permissions, inSettings: true)
             Text("macOS ne fournit pas à TheAgent un état détaillé pour l’accès au réseau local. Le bouton peut donc représenter la demande, sans affirmer qu’elle a été acceptée.")
                 .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+struct WiFiPermissionControls: View {
+    @EnvironmentObject private var model: AppModel
+    @ObservedObject var permissions: PermissionCoordinator
+    let inSettings: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if permissions.isRequestingLocation {
+                HStack {
+                    ProgressView().controlSize(.small)
+                    Text("En attente de la réponse de macOS…")
+                }
+            } else {
+                switch permissions.locationAction {
+                case .request:
+                    Button(inSettings ? "Demander la localisation" : "Autoriser l’identification Wi‑Fi") {
+                        Task { await model.requestWiFiIdentityPermission() }
+                    }
+                case .openSettings:
+                    EmptyView()
+                case .refresh:
+                    if !inSettings {
+                        Text("Accès autorisé. Le nom ou l’adresse du point d’accès Wi‑Fi reste indisponible.")
+                            .foregroundStyle(.secondary).font(.caption)
+                        Button("Actualiser le Wi‑Fi") { Task { await model.collectNow() } }
+                            .disabled(model.isCollecting)
+                    }
+                }
+                if let guidance = permissions.locationGuidance {
+                    Text(guidance).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if permissions.locationAction == .openSettings || permissions.locationRequestTimedOut {
+                    LocationSettingsButton()
+                }
+            }
+        }
+    }
+}
+
+struct LocationSettingsButton: View {
+    var body: some View {
+        Button("Ouvrir les réglages de localisation") {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices") {
+                NSWorkspace.shared.open(url)
+            }
         }
     }
 }

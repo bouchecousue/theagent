@@ -66,6 +66,7 @@ if ! security find-identity -v | rg -Fq "${installer_identity}"; then
 fi
 
 codesign --verify --deep --strict --verbose=2 "${app_path}"
+"${project_dir}/script/check_location_entitlement.sh" "${app_path}"
 codesign --verify --strict --verbose=2 "${helper_path}"
 plutil -lint "${daemon_plist}" >/dev/null
 mkdir -p "${release_dir}"

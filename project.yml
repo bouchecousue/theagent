@@ -28,8 +28,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.bouchecousue.theagent
         PRODUCT_NAME: TheAgent
-        MARKETING_VERSION: 1.0.5
-        CURRENT_PROJECT_VERSION: 6
+        MARKETING_VERSION: 1.0.6
+        CURRENT_PROJECT_VERSION: 7
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: TheAgent
@@ -44,6 +44,7 @@ targets:
         INFOPLIST_KEY_NSLocationUsageDescription: TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: TheAgent utilise l’autorisation de localisation uniquement pour lire les informations du réseau Wi-Fi actif. Aucune position n’est enregistrée.
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Support/TheAgent.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: NO
     sources:

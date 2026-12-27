@@ -7,6 +7,7 @@ private enum PermissionOnboardingStep {
 
 struct PermissionOnboardingView: View {
     @EnvironmentObject private var model: AppModel
+    @ObservedObject var permissions: PermissionCoordinator
     @State private var step: PermissionOnboardingStep = .localNetwork
     @State private var isRequesting = false
     @State private var requestTask: Task<Void, Never>?
@@ -33,6 +34,14 @@ struct PermissionOnboardingView: View {
                 Circle().fill(.tint).frame(width: 7, height: 7)
                 Circle().fill(step == .location ? Color.accentColor : Color.secondary.opacity(0.25))
                     .frame(width: 7, height: 7)
+            }
+
+            if step == .location, let guidance = permissions.locationGuidance, !isRequesting {
+                VStack(spacing: 8) {
+                    Text(guidance).font(.callout).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    LocationSettingsButton()
+                }
             }
 
             VStack(spacing: 10) {
@@ -83,11 +92,12 @@ struct PermissionOnboardingView: View {
             }
         case .location:
             requestTask = Task { @MainActor in
-                await model.requestWiFiIdentityPermission()
+                let needsRequest = permissions.locationAction == .request
+                if needsRequest { await model.requestWiFiIdentityPermission() }
                 guard !Task.isCancelled else { return }
                 isRequesting = false
                 requestTask = nil
-                advance()
+                if !needsRequest || permissions.locationAction == .refresh { advance() }
             }
         }
     }

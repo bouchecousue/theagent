@@ -227,3 +227,10 @@
 "La passerelle ne répond pas à cette sonde ICMP ; un filtrage reste possible" = "The gateway did not respond to this ICMP probe; filtering may still be involved";
 "Réponse reçue, durée non interprétable" = "Response received, but its duration could not be interpreted";
 "Bande inconnue" = "Unknown Band";
+"En attente de la réponse de macOS…" = "Waiting for a response from macOS…";
+"Accès autorisé. Le nom ou l’adresse du point d’accès Wi‑Fi reste indisponible." = "Permission granted. The Wi-Fi access point name or address is still unavailable.";
+"Actualiser le Wi‑Fi" = "Refresh Wi-Fi";
+"Ouvrir les réglages de localisation" = "Open Location Services Settings";
+"macOS n’a pas répondu. Vérifiez le service de localisation dans Réglages Système, puis réessayez." = "No response from macOS. Check Location Services in System Settings and try again.";
+"Dans Réglages Système → Confidentialité et sécurité → Service de localisation, activez le service et autorisez TheAgent." = "In System Settings → Privacy & Security → Location Services, enable Location Services and allow TheAgent.";
+"Une restriction empêche l’accès à la localisation. Vérifiez les restrictions du Mac avec son administrateur." = "A restriction prevents access to Location Services. Check with your Mac administrator.";

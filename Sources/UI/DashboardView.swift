@@ -63,6 +63,9 @@ struct DashboardView: View {
                 .labelStyle(.titleAndIcon)
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            model.refreshPermissions()
+        }
         .task {
             if hasCompletedPermissionOnboarding {
                 await model.beginMonitoring()
@@ -71,7 +74,7 @@ struct DashboardView: View {
             }
         }
         .sheet(isPresented: $showsPermissionOnboarding) {
-            PermissionOnboardingView {
+            PermissionOnboardingView(permissions: model.permissions) {
                 hasCompletedPermissionOnboarding = true
                 showsPermissionOnboarding = false
                 Task { await model.beginMonitoring() }
@@ -234,10 +237,9 @@ private struct OverviewView: View {
                     }
                     .disabled(model.isDiscoveringTopology)
                 }
-                if snapshot.interface.kind == "Wi‑Fi", snapshot.wifi?.bssid == nil {
-                    Button("Autoriser l’identification Wi‑Fi") {
-                        Task { await model.requestWiFiIdentityPermission() }
-                    }
+                if snapshot.interface.kind == "Wi‑Fi",
+                   snapshot.wifi?.ssid?.isEmpty != false || snapshot.wifi?.bssid?.isEmpty != false {
+                    WiFiPermissionControls(permissions: model.permissions, inSettings: false)
                 }
                 if let result = model.topologyCaptureResult, let detail = result.detail {
                     Text(L10n.diagnostic(detail)).font(.caption).foregroundStyle(.secondary)

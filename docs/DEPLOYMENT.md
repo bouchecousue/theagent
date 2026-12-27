@@ -46,6 +46,26 @@ le soumet à `notarytool`, agrafe le ticket et vérifie la signature finale. Il
 s’arrête volontairement si le certificat Installer ou l’authentification
 `notarytool` manque.
 
+## Vérifier l’identification Wi-Fi
+
+Depuis la 1.0.6, seule la cible TheAgent reçoit le droit
+`com.apple.security.personal-information.location`. Le service Ethernet
+n’en a pas besoin. Les scripts de création de l’archive et du paquet vérifient
+la signature de l’application et les deux descriptions de localisation.
+
+Pour contrôler une copie déjà installée, exécuter
+`./script/check_location_entitlement.sh /Applications/TheAgent.app`.
+Une signature valide et une notarisation réussie ne garantissent pas la présence
+de ce droit. Sans lui, macOS peut bloquer le dialogue avant sa présentation.
+
+Sur un Mac pilote connecté en Wi-Fi, ouvrir TheAgent depuis Applications.
+Dans Données et confidentialité, demander la localisation si elle n’a pas
+encore été accordée. Après un refus, utiliser le raccourci vers le service de
+localisation dans Réglages Système. Au retour, vérifier le statut et le nom du
+réseau dans la vue d’ensemble. Cette vérification est distincte de la découverte
+Ethernet. Une autorisation donnée à une copie de test ayant un autre identifiant
+ne s’applique pas à la version installée.
+
 ## Profil MDM
 
 Le fichier `deploy/mdm/TheAgent-Managed-Login-Items.mobileconfig` contient uniquement le payload `com.apple.servicemanagement`. Sa règle exige à la fois le label exact `fr.bouchecousue.theagent.topologyd` et le Team ID `KG594VW54K`.

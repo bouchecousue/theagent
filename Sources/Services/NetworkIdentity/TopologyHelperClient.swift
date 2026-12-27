@@ -92,6 +92,8 @@ final class TopologyHelperManager: ObservableObject {
     }
 
     func register() {
+        refresh()
+        guard status != .enabled, status != .requiresApproval else { return }
         do {
             try service.register()
             lastError = nil
@@ -128,14 +130,21 @@ final class TopologyHelperManager: ObservableObject {
             try service.unregister()
             lastError = nil
         } catch {
+            // An error removing the service is still relevant if it remains enabled.
+            status = service.status
             lastError = error.localizedDescription
+            return false
         }
         refresh()
-        return lastError == nil
+        return true
     }
 
     func refresh() {
         status = service.status
+        // macOS may report EPERM while registration is awaiting user approval.
+        if status == .enabled || status == .requiresApproval {
+            lastError = nil
+        }
     }
 
     func openApprovalSettings() {

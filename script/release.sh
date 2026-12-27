@@ -38,6 +38,7 @@ xcodebuild archive \
     OTHER_CODE_SIGN_FLAGS="--timestamp"
 
 codesign --verify --deep --strict --verbose=2 "${app_path}"
+"${project_dir}/script/check_location_entitlement.sh" "${app_path}"
 codesign --display --verbose=4 "${app_path}"
 codesign --display --verbose=4 "${app_path}/Contents/MacOS/TheAgentTopologyDaemon"
 ditto -c -k --sequesterRsrc --keepParent "${app_path}" "${zip_path}"
